@@ -23,17 +23,21 @@ Las cinco fotos WebP son material de consulta del cliente. Antes de publicar con
 Para probar abre http://localhost:3000/?utm_source=meta&utm_medium=paid_social&utm_campaign=r01#esclerales
 Los códigos ME, FB, IG o TT se preparan en el mensaje editable de WhatsApp. No se almacenan clics ni datos personales en Firestore. Usa Campanas_Retilens.html fuera del sitio para configurar cada destino. Revisa el enlace en el navegador interno de cada plataforma antes de invertir.
 
-## Portada inmersiva (3 secciones con scroll)
+## Página
 
-El búho del logo (`app/Guide.tsx`) acompaña todo el recorrido: en cada parada vuela a otro lugar y explica algo corto. Sus frases y posiciones están en `app/story.ts`.
+El hero son **dos secciones fijadas** con scroll; el resto de la página baja normal.
 
-1. **El ojo** (`app/EyeMacro.tsx`): un ojo en macro dibujado por código (`app/iris.ts`, sin fotos de terceros). En la córnea flotan ventanas con fotos y servicios de Retilens. Con el scroll, la pupila se dilata y la cámara entra en ella.
-2. **Capa por capa** (`app/EyeLayers.tsx`): el ojo se separa en capas (lágrima, córnea, iris, cristalino, vítreo, retina y esclera) y la cámara baja por ellas. En cada una, el búho cuenta qué servicio la cuida.
-3. **A través del lente** (`app/ThroughLens.tsx`): una cartilla desenfocada. Unas gafas suben y dentro de sus lunas todo se ve nítido. Cierra con la cita por WhatsApp, la dirección y el teléfono.
+El búho del logo (`app/Guide.tsx`) explica solo en el hero, con tres frases cortas (`app/story.ts`), y se despide al terminarlo.
 
-- Un gesto (rueda, swipe o tecla) mueve una parada: GSAP ScrollTrigger con `pin`, `scrub` y `snap` a etiquetas sin inercia (`app/scrollStory.ts`).
-- Los enlaces de campaña con `#servicio` (por ejemplo `#esclerales`) llevan a la sección de capas y preparan el mensaje de WhatsApp.
+1. **El ojo** (`app/EyeMacro.tsx`): un ojo en macro dibujado por código (`app/iris.ts`, sin fotos de terceros). En la córnea flotan ventanas con fotos y servicios. Con un gesto, la pupila se dilata y la cámara entra en ella.
+2. **Capa por capa** (`app/EyeLayers.tsx`): el ojo armado y, con un gesto, el despiece completo (lágrima, córnea, iris, cristalino, vítreo, retina y esclera). Cada capa dice qué servicio la cuida y enlaza a su tarjeta.
+3. **Servicios** (`app/Services.tsx`): cuatro grupos (Lentes de contacto, Salud visual, Lentes y monturas, Terapia y rehabilitación), cada uno con su color, su imagen y una tarjeta por servicio con su botón de WhatsApp. Las tarjetas tienen id `s-<servicio>`.
+4. **En consulta** (`app/Consulta.tsx`): tres pasos con fotos del consultorio.
+5. **Cita** (`app/ThroughLens.tsx`): una cartilla desenfocada; al entrar la sección, unas gafas suben y dentro de sus lunas todo se ve nítido. Al lado, WhatsApp, dirección, teléfono y Maps.
+
+- En el hero, un gesto (rueda, swipe o tecla) mueve una parada: GSAP ScrollTrigger con `pin`, `scrub` y `snap` a etiquetas sin inercia (`app/scrollStory.ts`).
+- Los enlaces de campaña con `#servicio` (por ejemplo `#esclerales`) llevan a la tarjeta de ese servicio y preparan el mensaje de WhatsApp.
 - Estilos en `app/immersive.css`. Motas de luz en canvas a media resolución (`app/Dust.tsx`).
-- Con "reducir movimiento" no hay pin ni animaciones: las tres secciones se ven quietas y completas.
+- Con "reducir movimiento" no hay pin ni animaciones: todo se ve quieto y completo.
 - `scripts/hero-assets.py` genera `public/hero/buho-640.webp` (búho con los azules oscuros aclarados para fondo oscuro) y `examen-960.webp`.
 - La foto del examen con luz azul muestra a una persona identificable: confirma su autorización antes de publicar.

@@ -13,6 +13,12 @@ export default function Guide(){
   gsap.set(bird,{scale:0})
   const compact=()=>innerWidth<800
   function go(n:number){
+   if(n<0){
+    // Fuera del hero el búho se despide.
+    flight?.kill();last=-1
+    flight=gsap.timeline().to(bubble,{autoAlpha:0,scale:.85,duration:.15}).to(bird,{scale:0,rotation:20,duration:.35,ease:'back.in(2)'})
+    return
+   }
    const beat=BEATS[n],first=last<0
    const x=innerWidth*(compact()?beat.mx:beat.x)/100,y=innerHeight*(compact()?beat.my:beat.y)/100
    const dir=first?0:Math.sign(x-(gsap.getProperty(el,'x') as number))

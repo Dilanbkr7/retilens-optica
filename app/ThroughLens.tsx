@@ -2,12 +2,11 @@
 import {useEffect,useRef} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
-import {storyTimeline} from './scrollStory'
 
 /*
- Sección 3 · A través del lente.
- Una cartilla de lectura desenfocada. Unas gafas suben con el scroll y, dentro
- de sus lunas, todo se ve nítido. Termina con la cita por WhatsApp.
+ Cita · A través del lente (sin fijar el scroll).
+ Una cartilla de lectura desenfocada. Mientras la sección entra, unas gafas
+ suben y, dentro de sus lunas, todo se ve nítido. Al lado, la cita por WhatsApp.
 */
 const ROWS=['E','F P','T O Z','L P E D','R E T I L E N S','Ó P T I C A · Q U I T O','C O N T A C T O L O G Í A']
 
@@ -38,20 +37,21 @@ export default function ThroughLens({chat}:{chat:string}){
   const media=gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)',()=>{
    stage.dataset.motion='on'
-   const tl=storyTimeline(stage,['borroso','nitido','cita'])
-   tl.fromTo(glasses,{yPercent:130,y:0,scale:.9},{yPercent:0,y:()=>innerHeight*(innerWidth<800?.2:.16),scale:1,duration:.9,ease:'power3.out'},.05)
-    .to($$('[data-float]'),{yPercent:i=>-60-i*35,rotation:i=>(i%2?1:-1)*(12+i*4),duration:2,ease:'none'},0)
-    .to($('[data-blur-hint]'),{autoAlpha:0,duration:.2},0)
-    .to(glasses,{scale:()=>innerWidth<800?.92:.72,xPercent:()=>innerWidth<800?0:-24,yPercent:()=>innerWidth<800?-30:-6,duration:.8},1.1)
-    .fromTo($('[data-cta]'),{autoAlpha:0,scale:.92},{autoAlpha:1,scale:1,duration:.3,ease:'power3.out'},1.4)
-    .fromTo($$('[data-cta] > *'),{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.35,stagger:.06,ease:'power3.out'},1.45)
+   gsap.registerPlugin(ScrollTrigger)
+   const mobile=()=>innerWidth<800
+   // Las gafas llegan a su sitio cuando la sección queda centrada.
+   const tl=gsap.timeline({scrollTrigger:{trigger:stage,start:'top bottom',end:'center center',scrub:.8,invalidateOnRefresh:true}})
+   tl.fromTo(glasses,{yPercent:150,y:0,xPercent:0,scale:.8,rotation:-6},{yPercent:()=>mobile()?-30:-6,y:()=>innerHeight*(mobile()?.2:.16),xPercent:()=>mobile()?0:-30,scale:()=>mobile()?.92:.66,rotation:0,ease:'power2.out'})
+    .to($('[data-blur-hint]'),{autoAlpha:0,duration:.2},.75)
+   // Los objetos flotan a distinta velocidad mientras la sección pasa (parallax).
+   const drift=gsap.to($$('[data-float]'),{yPercent:i=>-60-i*35,rotation:i=>(i%2?1:-1)*(12+i*4),ease:'none',scrollTrigger:{trigger:stage,start:'top bottom',end:'bottom top',scrub:true}})
    tl.eventCallback('onUpdate',sync)
    const tick=()=>sync();gsap.ticker.add(tick)
    const movers=$$('[data-float]').map((el,i)=>({x:gsap.quickTo(el,'x',{duration:1}),y:gsap.quickTo(el,'y',{duration:1}),d:18+i*10}))
    const g={x:gsap.quickTo($('[data-tilt]'),'x',{duration:1}),y:gsap.quickTo($('[data-tilt]'),'y',{duration:1})}
    const point=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;for(const m of movers){m.x(nx*m.d);m.y(ny*m.d)};g.x(nx*-16);g.y(ny*-10)}
    stage.addEventListener('pointermove',point)
-   return ()=>{gsap.ticker.remove(tick);stage.removeEventListener('pointermove',point);delete stage.dataset.motion}
+   return ()=>{drift.scrollTrigger?.kill();gsap.ticker.remove(tick);stage.removeEventListener('pointermove',point);delete stage.dataset.motion}
   })
   sync()
   addEventListener('resize',sync)

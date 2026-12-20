@@ -7,7 +7,7 @@ import {guide} from './story'
  etiquetas, sin inercia) y el búho dice la frase de cada parada.
  `stops` son los ids de story.ts, uno por etiqueta 0, 1, 2…
 */
-export function storyTimeline(stage:HTMLElement,stops:string[],screensPerStop=1){
+export function storyTimeline(stage:HTMLElement,stops:string[],screensPerStop=1,{last:final=false}:{last?:boolean}={}){
  gsap.registerPlugin(ScrollTrigger)
  const last=stops.length-1
  const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
@@ -16,6 +16,8 @@ export function storyTimeline(stage:HTMLElement,stops:string[],screensPerStop=1)
   snap:{snapTo:'labelsDirectional',inertia:false,duration:{min:.45,max:1.2},delay:.04,ease:'power2.inOut'},
   onUpdate:self=>guide.say(stops[Math.round(self.progress*last)]),
   onToggle:self=>{if(self.isActive)guide.say(stops[Math.round(self.progress*last)])},
+  // Al terminar el hero (última sección fijada) el búho se despide.
+  onLeave:()=>{if(final)guide.hide()},
  }})
  stops.forEach((_,i)=>tl.addLabel('p'+i,i))
  const sayNow=()=>guide.say(stops[Math.round((tl.scrollTrigger?.progress??0)*last)])

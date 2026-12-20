@@ -108,7 +108,7 @@ export default function EyeMacro({chat}:{chat:string}){
   const media=gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)',()=>{
    stage.dataset.motion='on'
-   const tl=storyTimeline(stage,['hola','entrar'],1.2)
+   const tl=storyTimeline(stage,['hola','hola'],1.1)
    ScrollTrigger.addEventListener('refreshInit',layout)
    // Las ventanas reflejadas salen despedidas hacia la cámara.
    $$('[data-panel]').forEach(panel=>{
