@@ -23,13 +23,17 @@ Las cinco fotos WebP son material de consulta del cliente. Antes de publicar con
 Para probar abre http://localhost:3000/?utm_source=meta&utm_medium=paid_social&utm_campaign=r01#esclerales
 Los códigos ME, FB, IG o TT se preparan en el mensaje editable de WhatsApp. No se almacenan clics ni datos personales en Firestore. Usa Campanas_Retilens.html fuera del sitio para configurar cada destino. Revisa el enlace en el navegador interno de cada plataforma antes de invertir.
 
-## Portada inmersiva (2 secciones con scroll)
+## Portada inmersiva (3 secciones con scroll)
 
-1. **El ojo del búho** (`app/HeroLens.tsx`): el logo completo se expande desde el ojo del búho, la cámara entra en ese ojo y el iris cae exactamente sobre el ojo de la paciente en el examen con luz azul. La foto se abre en círculo desde ahí y queda en 2.5D: fondo, equipo en primer plano y brillo del ojo se mueven a distinta profundidad (scroll y mouse).
-2. **Cuatro mundos** (`app/ServiceDepth.tsx`): los 13 servicios agrupados en Lentes de contacto, Salud visual, Óptica y monturas, y Terapia y rehabilitación (`app/groups.ts`). La cámara avanza en profundidad de un grupo al siguiente. Cada servicio enlaza a su detalle en "¿Qué estás buscando?".
+El búho del logo (`app/Guide.tsx`) acompaña todo el recorrido: en cada parada vuela a otro lugar y explica algo corto. Sus frases y posiciones están en `app/story.ts`.
 
-- Un gesto (rueda, swipe o tecla) mueve exactamente una parada: GSAP ScrollTrigger con `pin`, `scrub` y `snap` a etiquetas.
-- Estilos en `app/immersive.css`. Motas de luz en canvas a media resolución (`app/Dust.tsx`), solo mientras se ven.
-- Con "reducir movimiento" no hay pin ni animaciones: se ve la foto con el texto y los cuatro grupos uno debajo del otro.
-- Capas en `public/hero/`, generadas con `python scripts/hero-assets.py FOTO_EXAMEN.jpg LOGO_CON_ICONOS.png` (Pillow, numpy y opencv-python-headless). El búho y el logo tienen los azules oscuros aclarados para el fondo oscuro.
-- La foto del examen con luz azul también muestra a una persona identificable: confirma su autorización antes de publicar.
+1. **El ojo** (`app/EyeMacro.tsx`): un ojo en macro dibujado por código (`app/iris.ts`, sin fotos de terceros). En la córnea flotan ventanas con fotos y servicios de Retilens. Con el scroll, la pupila se dilata y la cámara entra en ella.
+2. **Capa por capa** (`app/EyeLayers.tsx`): el ojo se separa en capas (lágrima, córnea, iris, cristalino, vítreo, retina y esclera) y la cámara baja por ellas. En cada una, el búho cuenta qué servicio la cuida.
+3. **A través del lente** (`app/ThroughLens.tsx`): una cartilla desenfocada. Unas gafas suben y dentro de sus lunas todo se ve nítido. Cierra con la cita por WhatsApp, la dirección y el teléfono.
+
+- Un gesto (rueda, swipe o tecla) mueve una parada: GSAP ScrollTrigger con `pin`, `scrub` y `snap` a etiquetas sin inercia (`app/scrollStory.ts`).
+- Los enlaces de campaña con `#servicio` (por ejemplo `#esclerales`) llevan a la sección de capas y preparan el mensaje de WhatsApp.
+- Estilos en `app/immersive.css`. Motas de luz en canvas a media resolución (`app/Dust.tsx`).
+- Con "reducir movimiento" no hay pin ni animaciones: las tres secciones se ven quietas y completas.
+- `scripts/hero-assets.py` genera `public/hero/buho-640.webp` (búho con los azules oscuros aclarados para fondo oscuro) y `examen-960.webp`.
+- La foto del examen con luz azul muestra a una persona identificable: confirma su autorización antes de publicar.
