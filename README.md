@@ -25,12 +25,12 @@ Los códigos ME, FB, IG o TT se preparan en el mensaje editable de WhatsApp. No 
 
 ## Página
 
-El hero es **una pantalla fijada con dos escenas** (`app/Hero.tsx`) y tres paradas; el resto de la página baja normal.
+El hero es **una pantalla fijada con dos escenas** (`app/Hero.tsx`) y un solo gesto; el resto de la página baja normal.
 
-El búho del logo (`app/Guide.tsx`) explica solo en el hero, con tres frases cortas (`app/story.ts`), y se despide al terminarlo.
+El búho del logo (`app/Guide.tsx`) explica solo en el hero, con dos frases cortas (`app/story.ts`), y se despide al terminarlo.
 
 1. **El ojo** (`app/EyeMacro.tsx`): un ojo en macro dibujado por código (`app/iris.ts`, sin fotos de terceros), solo con el titular. Con un gesto, la pupila se dilata y la cámara entra en ella.
-2. **Capa por capa** (`app/EyeLayers.tsx`): de la oscuridad de la pupila sale el ojo armado y, con otro gesto, el despiece completo (lágrima, córnea, iris, cristalino, vítreo, retina y esclera). Cada capa dice qué servicio la cuida y enlaza a su tarjeta.
+2. **Capa por capa** (`app/EyeLayers.tsx`): de la oscuridad de la pupila sale directo el despiece completo y alineado (lágrima, córnea, iris, cristalino, vítreo, retina y esclera). Cada capa dice qué servicio la cuida y enlaza a su tarjeta.
 3. **Servicios** (`app/Services.tsx`): se arman con el scroll (GSAP scrub en `app/page.tsx`); cuatro grupos (Lentes de contacto, Salud visual, Lentes y monturas, Terapia y rehabilitación), cada uno con su color, su imagen y una tarjeta por servicio con su botón de WhatsApp. Las tarjetas tienen id `s-<servicio>`.
 4. **En consulta** (`app/Consulta.tsx`): tres pasos con fotos del consultorio.
 5. **Cita** (`app/ThroughLens.tsx`): una cartilla desenfocada; al entrar la sección, unas gafas suben y dentro de sus lunas todo se ve nítido. Al lado, WhatsApp, dirección, teléfono y Maps.

@@ -7,8 +7,8 @@ import Dust from './Dust'
 
 /*
  Escena 2 del hero · Las capas del ojo.
- Sale de la pupila de la escena 1 con el ojo armado; con un gesto se abre el
- despiece completo con el servicio que cuida cada capa (enlaza a su tarjeta).
+ Sale de la pupila de la escena 1 y llega ya abierto y alineado: siete capas,
+ cada una con el servicio que la cuida (enlaza a su tarjeta).
 */
 type Layer={id:string,name:string,service:string,href:string,ratio:number,art:(iris:string)=>ReactNode}
 
@@ -80,20 +80,12 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
   layout()
   scene.current={layout,build(tl,at){
    const vh=()=>stage.clientHeight
-   const closedCenter=()=>vh()*.54-(geo.closed[6]+geo.heights[6])/2
-   const aside=()=>innerWidth<800?0:innerWidth*.16
-   layers.forEach((l,i)=>gsap.set(l,{y:()=>geo.closed[i]}))
-   gsap.set(cam,{y:closedCenter,x:aside,scale:1.05})
-   gsap.set($$('[data-label]'),{autoAlpha:0})
-   // Entrada: sale de la oscuridad de la pupila.
-   tl.fromTo(stage,{autoAlpha:0},{autoAlpha:1,duration:.12,ease:'none'},at-.3)
-    .fromTo($('[data-enter]'),{scale:.55},{scale:1,duration:.3,ease:'power3.out'},at-.3)
-    .fromTo($('[data-intro]'),{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.2,ease:'power2.out'},at-.22)
-   // Despiece: el ojo se abre y todo cabe en pantalla.
-   tl.to($('[data-intro]'),{autoAlpha:0,y:-30,duration:.25},at+.02)
-    .to(cam,{y:()=>(vh()/2-geo.total/2)*geo.fit,x:0,scale:()=>geo.fit,duration:.8,ease:'power3.inOut'},at+.05)
-   layers.forEach((l,i)=>tl.to(l,{y:()=>geo.open[i],duration:.75,ease:'power3.inOut'},at+.08+i*.015))
-   tl.fromTo($$('[data-label]'),{autoAlpha:0},{autoAlpha:1,duration:.2,stagger:.02},at+.6)
+   const openY=()=>(vh()/2-geo.total/2)*geo.fit
+   // Sale de la oscuridad de la pupila: el despiece llega ya alineado y completo.
+   tl.fromTo(stage,{autoAlpha:0},{autoAlpha:1,duration:.1,ease:'none'},at-.32)
+    .fromTo(cam,{y:openY,x:0,scale:()=>geo.fit*.25,rotation:-8},{y:openY,x:0,scale:()=>geo.fit,rotation:0,duration:.3,ease:'power3.out'},at-.32)
+   layers.forEach((l,i)=>tl.fromTo(l,{y:()=>geo.closed[i]},{y:()=>geo.open[i],duration:.26,ease:'power3.out'},at-.3+i*.008))
+   tl.fromTo($$('[data-label]'),{autoAlpha:0,x:(i:number)=>i%2?-24:24},{autoAlpha:1,x:0,duration:.08,stagger:.01,ease:'power2.out'},at-.17)
    // Las capas laten apenas, como si estuvieran vivas.
    const idle=layers.map((l,i)=>gsap.to(l.querySelector('svg'),{y:-6-i%3*3,rotation:i%2?.8:-.8,duration:2.6+i*.3,yoyo:true,repeat:-1,ease:'sine.inOut'}))
    // Mouse: cada capa se desplaza según su lugar en la pila (2.5D).
@@ -109,7 +101,6 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
  return <div ref={root} className="el" id="capas" aria-label="Las capas del ojo y los servicios de Retilens">
   <div className="el-glow" aria-hidden/>
   <Dust count={45}/>
-  <div className="el-intro" data-intro><small>Capa por capa</small><h2>Así cuidamos<br/><em>cada parte de tu ojo.</em></h2></div>
   <div className="el-enter" data-enter><div className="el-cam" data-cam><div className="el-stack" data-stack>
    {LAYERS.map((layer,i)=><div key={layer.id} className="el-layer" data-layer data-side={i%2?'right':'left'}>
     <div className="el-art" data-art aria-hidden>{layer.art(iris)}</div>
