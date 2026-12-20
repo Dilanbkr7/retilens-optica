@@ -28,7 +28,7 @@ export default function Guide(){
    flight.to(bubble,{autoAlpha:0,scale:.85,duration:.15,ease:'power1.in'})
    if(first)flight.set(el,{x,y}).fromTo(bird,{scale:0,rotation:-20},{scale:1,rotation:0,duration:.7,ease:'back.out(2)'})
    else flight
-    .to(bird,{rotation:dir*14,duration:.25,ease:'power2.out'},0)
+    .to(bird,{rotation:dir*14,scale:1,duration:.25,ease:'power2.out'},0)
     .to(el,{x,duration:.85,ease:'power2.inOut'},0)
     // Sube en arco y baja: se siente como un vuelo, no un deslizamiento.
     .to(el,{y:Math.min(y,gsap.getProperty(el,'y') as number)-innerHeight*.08,duration:.42,ease:'power2.out'},0)

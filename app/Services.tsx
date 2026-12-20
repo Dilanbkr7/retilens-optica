@@ -53,10 +53,10 @@ export default function Services({refCode,active}:{refCode:string,active:string}
   </nav>
   {GROUPS.map((g,i)=><div key={g.id} id={'g-'+g.id} className="sv-group" style={{'--tone':g.tone} as CSSProperties}>
    <div className="sv-intro" data-reveal>
-    <span className="sv-num">0{i+1}</span>
+    <span className="sv-num" data-num>0{i+1}</span>
     <h3>{g.name}</h3>
     <p>{g.line}</p>
-    <div className="sv-visual">{g.visual}</div>
+    <div className="sv-visual" data-wipe>{g.visual}</div>
    </div>
    <ul className="sv-list">
     {g.ids.map(id=>{const [,name,desc]=find(id);return <li key={id} id={'s-'+id} className="sv-card" data-reveal data-active={active===name?'':undefined}>

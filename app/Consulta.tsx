@@ -12,7 +12,7 @@ export default function Consulta(){
   <small><span className="dot"/> En consulta</small>
   <h2 id="cs-title">De la prueba <em>a la práctica.</em></h2>
   <ol className="cs-steps">{STEPS.map(([n,title,text],i)=><li key={n} data-reveal>
-   <div className="cs-photo"><img loading="lazy" src={'/'+photos[n][0]+'.webp'} alt={photos[n][1]}/><span>Paso {i+1}</span></div>
+   <div className="cs-photo" data-wipe><img loading="lazy" src={'/'+photos[n][0]+'.webp'} alt={photos[n][1]}/><span>Paso {i+1}</span></div>
    <h3>{title}</h3><p>{text}</p>
   </li>)}</ol>
  </section>

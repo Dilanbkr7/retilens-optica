@@ -1,23 +1,14 @@
 'use client'
-import {useEffect,useRef} from 'react'
+import {useEffect,useRef,type RefObject} from 'react'
 import gsap from 'gsap'
-import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {paintIris} from './iris'
-import {storyTimeline} from './scrollStory'
+import type {Scene} from './scrollStory'
 
 /*
- Sección 1 · El ojo.
- Un ojo en macro dibujado por código. En la córnea se reflejan ventanas con los
- servicios de Retilens; con el scroll la pupila se dilata y la cámara entra en ella.
+ Escena 1 del hero · El ojo.
+ Un ojo en macro dibujado por código, limpio. Con un gesto la pupila se dilata
+ y la cámara entra en ella; de esa oscuridad sale la escena 2 (las capas).
 */
-const PANELS=[
- {title:'Lentes de contacto',img:'/colocar.webp',pos:'50% 22%',x:-31,y:-16,rx:8,ry:26,d:1.2},
- {title:'Evaluación lagrimal',img:'/lagrima.webp',pos:'55% 30%',x:27,y:-19,rx:6,ry:-24,d:1},
- {title:'Examen visual',chart:true,x:-24,y:20,rx:-8,ry:22,d:.8},
- {title:'Control de miopía',bars:true,x:30,y:17,rx:-6,ry:-26,d:1.4},
- {title:'Preparación',img:'/consulta.webp',pos:'50% 30%',x:-2,y:-30,rx:14,ry:4,d:.6},
-]
-
 function geometry(w:number,h:number){
  const compact=w<800
  const R=compact?Math.min(w*.46,h*.3):Math.max(h*.44,w*.25)
@@ -88,75 +79,54 @@ function paintEye(canvas:HTMLCanvasElement,w:number,h:number){
  }
 }
 
-export default function EyeMacro({chat}:{chat:string}){
- const root=useRef<HTMLElement>(null)
+export default function EyeMacro({chat,scene}:{chat:string,scene:RefObject<Scene|null>}){
+ const root=useRef<HTMLDivElement>(null)
  useEffect(()=>{
   const stage=root.current!,canvas=stage.querySelector('canvas')!
   const $=(s:string)=>stage.querySelector<HTMLElement>(s)!,$$=(s:string)=>Array.from(stage.querySelectorAll<HTMLElement>(s))
   const pupil=$('[data-pupil]'),eye=$('[data-eye]')
   let w=0,h=0
   function layout(){
+   if(w===stage.clientWidth&&h===stage.clientHeight)return
    w=stage.clientWidth;h=stage.clientHeight
    paintEye(canvas,w,h)
    const g=geometry(w,h),size=g.R*2*.27*1.08
    gsap.set(pupil,{left:g.cx-size/2,top:g.cy-size/2,width:size,height:size})
    gsap.set(eye,{transformOrigin:`${g.cx}px ${g.cy}px`})
-   stage.style.setProperty('--cx',g.cx+'px');stage.style.setProperty('--cy',g.cy+'px');stage.style.setProperty('--R',g.R+'px')
   }
   layout()
   stage.dataset.ready='true'
-  const media=gsap.matchMedia()
-  media.add('(prefers-reduced-motion: no-preference)',()=>{
-   stage.dataset.motion='on'
-   const tl=storyTimeline(stage,['hola','hola'],1.1)
-   ScrollTrigger.addEventListener('refreshInit',layout)
-   // Las ventanas reflejadas salen despedidas hacia la cámara.
-   $$('[data-panel]').forEach(panel=>{
-    const x=+panel.dataset.x!,y=+panel.dataset.y!
-    gsap.set(panel,{xPercent:-50,yPercent:-50})
-    tl.to(panel,{xPercent:-50+x*4,yPercent:-50+y*5,scale:1.9,autoAlpha:0,duration:.5,ease:'power2.in'},.02)
-   })
-   tl.to($$('[data-lens]'),{yPercent:i=>-260-i*80,scale:i=>1.6+i*.3,autoAlpha:0,duration:.6,ease:'power2.in'},.02)
-    .to($$('[data-copy] > *'),{autoAlpha:0,y:-40,duration:.25,stagger:.03,ease:'power2.in'},0)
-    .to($('[data-cue]'),{autoAlpha:0,duration:.1},0)
-    // La pupila se dilata y la cámara entra en ella.
-    .to(pupil,{scale:1.7,duration:.35,ease:'power2.out'},.05)
-    .to(eye,{scale:()=>Math.max(w,h)/(geometry(w,h).R*.27)*1.3,duration:.75,ease:'power3.in'},.25)
-    .to(pupil,{scale:()=>Math.max(w,h)/(geometry(w,h).R*.27),duration:.75,ease:'power3.in'},.25)
-    .to($('[data-blackout]'),{autoAlpha:1,duration:.12,ease:'none'},.88)
-   // Mouse: ventanas y lentes flotan según su profundidad; el ojo apenas se mueve.
-   const movers=[...$$('[data-panel],[data-lens]').map(el=>({el,d:+(el.dataset.d||1)*22})),{el:$('[data-look]'),d:-10}]
-    .map(({el,d})=>({x:gsap.quickTo(el,'x',{duration:.9}),y:gsap.quickTo(el,'y',{duration:.9}),d}))
-   const point=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;const nx=e.clientX/w-.5,ny=e.clientY/h-.5;for(const m of movers){m.x(nx*m.d);m.y(ny*m.d)}}
-   stage.addEventListener('pointermove',point)
-   return ()=>{stage.removeEventListener('pointermove',point);ScrollTrigger.removeEventListener('refreshInit',layout);delete stage.dataset.motion}
-  })
-  const resize=()=>{if(!stage.dataset.motion)layout()}
+  // El canvas y la pupila siempre se redibujan juntos al cambiar el tamaño.
+  let queued=0
+  const resize=()=>{cancelAnimationFrame(queued);queued=requestAnimationFrame(layout)}
   addEventListener('resize',resize)
-  return ()=>{media.revert();removeEventListener('resize',resize)}
- },[])
+  scene.current={layout,build(tl,at){
+   const zoom=()=>Math.max(w,h)/(geometry(w,h).R*.27)
+   tl.to($$('[data-copy] > *'),{autoAlpha:0,y:-40,duration:.2,stagger:.025,ease:'power2.in'},at)
+    .to($('[data-cue]'),{autoAlpha:0,duration:.1},at)
+    // La pupila se dilata y la cámara entra en ella.
+    .to(pupil,{scale:1.7,duration:.3,ease:'power2.out'},at+.03)
+    .to(eye,{scale:()=>zoom()*1.3,duration:.6,ease:'power3.in'},at+.18)
+    .to(pupil,{scale:zoom,duration:.6,ease:'power3.in'},at+.18)
+    .to(stage,{autoAlpha:0,duration:.12,ease:'none'},at+.72)
+   // Mouse: el ojo apenas sigue al puntero.
+   const look={x:gsap.quickTo($('[data-look]'),'x',{duration:.9}),y:gsap.quickTo($('[data-look]'),'y',{duration:.9})}
+   const point=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;look.x((e.clientX/w-.5)*-10);look.y((e.clientY/h-.5)*-10)}
+   addEventListener('pointermove',point)
+   return ()=>removeEventListener('pointermove',point)
+  }}
+  return ()=>{scene.current=null;cancelAnimationFrame(queued);removeEventListener('resize',resize)}
+ },[scene])
 
- return <section ref={root} className="em" id="inicio" data-dark aria-label="Retilens Óptica">
+ return <div ref={root} className="em" aria-label="Retilens Óptica">
   <div className="em-eye" data-eye aria-hidden><div className="em-look" data-look><canvas/><div className="em-pupil" data-pupil/></div></div>
-  <div className="em-panels" aria-hidden>
-   {PANELS.map(p=><div key={p.title} className="em-panel" data-panel data-x={p.x} data-y={p.y} data-d={p.d}
-    style={{left:`calc(var(--cx) + var(--R) * ${p.x/30})`,top:`calc(var(--cy) + var(--R) * ${p.y/30})`}}>
-    <div className="em-card" style={{['--rx' as string]:p.rx+'deg',['--ry' as string]:p.ry+'deg'}}>
-    <div className="em-bar"><i/><i/><i/><span>{p.title}</span></div>
-    {p.img&&<img src={p.img} alt="" style={{objectPosition:p.pos}}/>}
-    {p.chart&&<div className="em-chart"><b>E</b><b>F P</b><b>T O Z</b><b>L P E D</b></div>}
-    {p.bars&&<div className="em-bars">{[38,52,47,63,58,70].map((v,i)=><i key={i} style={{height:v+'%'}}/>)}</div>}
-   </div></div>)}
-  </div>
-  {[0,1,2].map(i=><div key={i} className={'em-lens em-lens-'+i} data-lens data-d={1.6+i*.4} aria-hidden/>)}
   <div className="em-shade" aria-hidden/>
   <div className="em-copy" data-copy>
    <small><span className="dot"/> Retilens Óptica · Quito</small>
    <h1>Tus ojos,<br/><em>en primer plano.</em></h1>
-   <p>Contactología especializada, examen visual y óptica en la av. del Maestro y Río Putumayo.</p>
+   <p>Contactología, examen visual y óptica en Quito.</p>
    <div className="links"><a className="btn" href={chat}>Cita por WhatsApp</a></div>
   </div>
   <div className="em-cue" data-cue aria-hidden><span/>Desliza</div>
-  <div className="em-dark" data-blackout aria-hidden/>
- </section>
+ </div>
 }

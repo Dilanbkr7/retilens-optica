@@ -6,11 +6,11 @@
 export type Beat={id:string,text:string,x:number,y:number,mx:number,my:number,side:'left'|'right',mside?:'left'|'right'}
 
 export const BEATS:Beat[]=[
- // Sección 1 · El ojo
- {id:'hola',text:'¡Hola! Soy el búho de Retilens. Baja conmigo y mira tu ojo por dentro.',x:78,y:26,mx:78,my:18,side:'left'},
- // Sección 2 · Capa por capa
- {id:'capas',text:'Tu ojo tiene capas, y cada una se cuida distinto.',x:14,y:74,mx:14,my:86,side:'right'},
- {id:'abierto',text:'Aquí ves qué servicio cuida cada capa. Abajo te los explico todos.',x:88,y:84,mx:14,my:88,side:'left',mside:'right'},
+ // Escena 1 · El ojo
+ {id:'hola',text:'Soy el búho de Retilens. Baja y entra a tu ojo.',x:80,y:24,mx:82,my:15,side:'left'},
+ // Escena 2 · Capa por capa
+ {id:'capas',text:'Tu ojo tiene capas. Cada una se cuida distinto.',x:14,y:74,mx:14,my:86,side:'right'},
+ {id:'abierto',text:'Toca una capa para ver su servicio.',x:88,y:84,mx:14,my:93,side:'left',mside:'right'},
 ]
 
 type Listener=(beat:number)=>void

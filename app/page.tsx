@@ -1,8 +1,9 @@
 'use client'
 import {useState,useEffect} from 'react'
+import gsap from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {services,origin,whatsapp} from './catalog'
-import EyeMacro from './EyeMacro'
-import EyeLayers from './EyeLayers'
+import Hero from './Hero'
 import Services from './Services'
 import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
@@ -30,10 +31,19 @@ export default function Home(){
   const retone=()=>{queued=0;setTone(darks.some(el=>{const r=el.getBoundingClientRect();return r.top<=60&&r.bottom>60})?'dark':'light')}
   const onScroll=()=>{if(!queued)queued=requestAnimationFrame(retone)}
   addEventListener('scroll',onScroll,{passive:true});retone()
-  // Servicios y consulta: cada bloque aparece al entrar en pantalla, sin fijar el scroll.
-  const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){(e.target as HTMLElement).dataset.in='';io.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'})
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.reveal='';document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el))}
-  return ()=>{removeEventListener('hashchange',sync);removeEventListener('scroll',onScroll);cancelAnimationFrame(queued);io.disconnect();delete document.documentElement.dataset.reveal}
+  // Servicios y consulta: cada bloque se arma mientras bajas (ligado al scroll, sin fijar la pantalla).
+  gsap.registerPlugin(ScrollTrigger)
+  const media=gsap.matchMedia()
+  media.add('(prefers-reduced-motion: no-preference)',()=>{
+   const scrub=(el:Element,from:gsap.TweenVars,to:gsap.TweenVars,start='top 96%',end='top 68%')=>gsap.fromTo(el,from,{...to,ease:'none',scrollTrigger:{trigger:el,start,end,scrub:.6}})
+   document.querySelectorAll('[data-reveal]').forEach(el=>scrub(el,{autoAlpha:0,y:110,scale:.94,rotationX:-12,transformPerspective:900},{autoAlpha:1,y:0,scale:1,rotationX:0}))
+   document.querySelectorAll('[data-wipe]').forEach(el=>{
+    scrub(el,{clipPath:'inset(18% 22% 18% 22% round 40px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)'},'top 95%','top 55%')
+    const img=el.querySelector('img,svg');if(img)scrub(img,{scale:1.35},{scale:1},'top 95%','top 45%')
+   })
+   document.querySelectorAll('[data-num]').forEach(el=>scrub(el,{scale:0,rotation:-90},{scale:1,rotation:0},'top 92%','top 75%'))
+  })
+  return ()=>{removeEventListener('hashchange',sync);removeEventListener('scroll',onScroll);cancelAnimationFrame(queued);media.revert()}
  },[])
  const chat=whatsapp(ref,ref?topic:'')
  return <>
@@ -42,8 +52,7 @@ export default function Home(){
  <a className="btn top" href={chat}>Pedir cita <Arrow angle={-45}/></a>
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>
  <main>
-  <EyeMacro chat={chat}/>
-  <EyeLayers/>
+  <Hero chat={chat}/>
   <Services refCode={ref} active={topic}/>
   <Consulta/>
   <ThroughLens chat={chat}/>
