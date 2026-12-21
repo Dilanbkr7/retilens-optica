@@ -67,10 +67,11 @@ header[data-tone=dark] nav.open{background:#031326}
 .el-label a:hover{color:#7ff0e2}
 
 /* ── Cita: a través del lente ──────────────────────────────────────── */
-.tl{--u:min(1vw,1.7svh);background:#e8e3db;color:#062847}
+.tl{--u:min(.95vw,1.5svh);background:#e8e3db;color:#062847}
 .tl-paper{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,#f4f1ec,#d9d3c9 80%)}
 .tl-chart{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);padding-bottom:6svh;color:#141414;font-family:Arial Black,Arial,sans-serif;font-weight:900;letter-spacing:.3em;line-height:1;white-space:nowrap}
 .tl-blur{position:absolute;inset:0;filter:blur(calc(var(--u)*.9));opacity:.85}
+.tl .tl-chart{padding:9svh calc(min(460px,40vw) + var(--pad)) 0 0}
 .tl-hint{position:absolute;z-index:3;left:var(--pad);top:15svh;margin:0;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#7a6f63}
 .tl-floats{position:absolute;inset:0;z-index:2;pointer-events:none}
 .tl-float{position:absolute}
@@ -82,7 +83,7 @@ header[data-tone=dark] nav.open{background:#031326}
 .tl-case{right:12%;bottom:12%;display:flex;gap:6px;padding:10px;border-radius:40px;background:#3ee6d6;box-shadow:0 24px 40px #0003}
 .tl-case i{width:clamp(34px,3.4vw,56px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#d9fffa 60%,#8de6dc)}
 .tl-glasses{position:absolute;z-index:4;left:50%;top:50%;width:min(1000px,92vw);aspect-ratio:1000/360;margin-left:calc(min(1000px,92vw)/-2);margin-top:calc(min(1000px,92vw)*-.18 - 3svh)}
-.tl-tilt{position:absolute;inset:0}
+.tl-wander,.tl-tilt{position:absolute;inset:0}
 .tl-window{position:absolute;overflow:hidden;background:#f1ede7;box-shadow:inset 0 0 40px #ffffff80}
 .tl-sharp{position:absolute;left:0;top:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,#f4f1ec,#d9d3c9 80%)}
 .tl-sharp .tl-chart{color:#000}
@@ -149,14 +150,15 @@ footer{background:#062847;color:#cfe2ee}
  .el-label:before{display:none}
  .el-label span{font-size:11px;white-space:nowrap}.el-label a{font-size:7.5px;letter-spacing:1px;white-space:nowrap}.el-label b{font-size:8px;letter-spacing:1px}
 
- .tl{--u:2.3vw}
  .sv-index{top:58px;margin:26px 0 8px;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
  .sv-index a{flex:none;font-size:13px;padding:9px 13px}
  .sv-group{grid-template-columns:1fr;scroll-margin-top:120px}
  .sv-intro{position:static}
  .sv-visual{aspect-ratio:16/9}
  .cs-steps{grid-template-columns:1fr}.cs-photo{aspect-ratio:1.35}
- .tl-glasses{top:42%}
+ .tl-glasses{top:30%}
+ .tl{--u:1.95vw}
+ .tl .tl-chart{padding:13svh 0 0;justify-content:flex-start}
  .tl-cta{left:5vw;right:5vw;top:auto;bottom:4svh;translate:none;width:auto;padding:22px}
  .tl h2{font-size:clamp(34px,10vw,52px);margin:8px 0}
  .tl-cta p{font-size:14px;margin-bottom:14px}

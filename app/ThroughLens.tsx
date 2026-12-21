@@ -6,12 +6,13 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 /*
  Cita · A través del lente (sin fijar el scroll).
  Una cartilla de lectura desenfocada. Mientras la sección entra, unas gafas
- suben y, dentro de sus lunas, todo se ve nítido. Al lado, la cita por WhatsApp.
+ suben y luego recorren solas la cartilla: dentro de sus lunas todo se ve
+ nítido. Al lado (abajo en celular), la cita por WhatsApp.
 */
 const ROWS=['E','F P','T O Z','L P E D','R E T I L E N S','Ó P T I C A · Q U I T O','C O N T A C T O L O G Í A']
 
 function Chart(){
- return <div className="tl-chart">{ROWS.map((row,i)=><b key={row} style={{fontSize:`calc(var(--u) * ${[12,9,7,5.5,4.2,3,2.3][i]})`}}>{row}</b>)}</div>
+ return <div className="tl-chart">{ROWS.map((row,i)=><b key={row} style={{fontSize:`calc(var(--u) * ${[9,7.5,6,5,4.2,3.2,2.5][i]})`}}>{row}</b>)}</div>
 }
 
 // Lunas de las gafas, en el sistema de coordenadas del SVG (1000 x 360).
@@ -39,10 +40,38 @@ export default function ThroughLens({chat}:{chat:string}){
    stage.dataset.motion='on'
    gsap.registerPlugin(ScrollTrigger)
    const mobile=()=>innerWidth<800
-   // Las gafas llegan a su sitio cuando la sección queda centrada.
+   // Las gafas llegan a su sitio cuando la sección queda centrada: sobre la cartilla.
+   const shiftX=()=>mobile()?0:-(innerWidth*.22)/glasses.offsetWidth*100
    const tl=gsap.timeline({scrollTrigger:{trigger:stage,start:'top bottom',end:'center center',scrub:.8,invalidateOnRefresh:true}})
-   tl.fromTo(glasses,{yPercent:150,y:0,xPercent:0,scale:.8,rotation:-6},{yPercent:()=>mobile()?-30:-6,y:()=>innerHeight*(mobile()?.2:.16),xPercent:()=>mobile()?0:-30,scale:()=>mobile()?.92:.66,rotation:0,ease:'power2.out'})
+   tl.fromTo(glasses,{yPercent:150,xPercent:0,scale:.8,rotation:-6},{yPercent:0,xPercent:shiftX,scale:()=>mobile()?.86:.62,rotation:0,ease:'power2.out'})
     .to($('[data-blur-hint]'),{autoAlpha:0,duration:.2},.75)
+   // Ya en su sitio, las gafas recorren solas la cartilla: fila por fila, lo
+   // que queda dentro de las lunas se ve nítido.
+   const wander=$('[data-wander]'),frame=$('.tl-frame'),cta=$('[data-cta]')
+   const rows=$$('.tl-blur .tl-chart b')
+   let step=0,live=false,next:gsap.core.Tween|gsap.core.Tween[]|null=null
+   function go(){
+    if(!live)return
+    // En celular solo las filas que no tapa la tarjeta de la cita.
+    const limit=mobile()?cta.getBoundingClientRect().top-20:innerHeight
+    const usable=rows.filter(r=>r.getBoundingClientRect().bottom<limit)
+    if(!usable.length)return
+    const row=usable[step%usable.length],side=step%2?1:-1
+    step++
+    const rr=row.getBoundingClientRect(),g=frame.getBoundingClientRect()
+    // La fila cae dentro de una luna (izquierda o derecha, alternando), con un
+    // pequeño desplazamiento para que la lectura se sienta viva.
+    const jitter=(Math.random()-.5)*Math.min(rr.width*.3,g.width*.12)
+    let tx=rr.left+rr.width/2+jitter-(g.left+g.width/2)-side*g.width*.245
+    // Las gafas nunca salen de la pantalla ni se meten bajo la tarjeta de la cita.
+    const right=mobile()?innerWidth-6:cta.getBoundingClientRect().left-16
+    tx=Math.min(Math.max(tx,6-g.left),right-g.right)
+    const ty=rr.top+rr.height/2-(g.top+g.height*.53)
+    next=gsap.to(wander,{x:`+=${tx}`,y:`+=${ty}`,rotation:side*1.5,duration:1.25,ease:'sine.inOut',onComplete:()=>{next=gsap.delayedCall(.6,go) as unknown as gsap.core.Tween}})
+   }
+   const stop=()=>{live=false;if(next&&!Array.isArray(next))next.kill();next=null;gsap.to(wander,{x:0,y:0,rotation:0,duration:.6,ease:'power2.out'})}
+   const auto=ScrollTrigger.create({trigger:stage,start:'center 62%',end:'bottom 30%',
+    onToggle:self=>{if(self.isActive){if(!live){live=true;go()}}else stop()}})
    // Los objetos flotan a distinta velocidad mientras la sección pasa (parallax).
    const drift=gsap.to($$('[data-float]'),{yPercent:i=>-60-i*35,rotation:i=>(i%2?1:-1)*(12+i*4),ease:'none',scrollTrigger:{trigger:stage,start:'top bottom',end:'bottom top',scrub:true}})
    tl.eventCallback('onUpdate',sync)
@@ -51,7 +80,7 @@ export default function ThroughLens({chat}:{chat:string}){
    const g={x:gsap.quickTo($('[data-tilt]'),'x',{duration:1}),y:gsap.quickTo($('[data-tilt]'),'y',{duration:1})}
    const point=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;for(const m of movers){m.x(nx*m.d);m.y(ny*m.d)};g.x(nx*-16);g.y(ny*-10)}
    stage.addEventListener('pointermove',point)
-   return ()=>{drift.scrollTrigger?.kill();gsap.ticker.remove(tick);stage.removeEventListener('pointermove',point);delete stage.dataset.motion}
+   return ()=>{auto.kill();stop();drift.scrollTrigger?.kill();gsap.ticker.remove(tick);stage.removeEventListener('pointermove',point);delete stage.dataset.motion}
   })
   sync()
   addEventListener('resize',sync)
@@ -69,7 +98,7 @@ export default function ThroughLens({chat}:{chat:string}){
    <div className="tl-float tl-case" data-float><i/><i/></div>
    <div className="tl-float tl-photo tl-photo-2" data-float><img src="/hero/examen-960.webp" alt="" loading="lazy" decoding="async"/></div>
   </div>
-  <div className="tl-glasses" data-glasses aria-hidden><div className="tl-tilt" data-tilt>
+  <div className="tl-glasses" data-glasses aria-hidden><div className="tl-wander" data-wander><div className="tl-tilt" data-tilt>
    {LENSES.map((l,i)=><div key={i} className="tl-window" data-window style={{left:l.x/10+'%',top:l.y/3.6+'%',width:l.w/10+'%',height:l.h/3.6+'%',borderRadius:`${l.r/l.w*100}% / ${l.r/l.h*100}%`}}><div className="tl-sharp"><Chart/></div></div>)}
    <svg className="tl-frame" viewBox="0 0 1000 360">
     <defs><linearGradient id="fr-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3a3f47"/><stop offset=".18" stopColor="#0b0d10"/><stop offset="1" stopColor="#000"/></linearGradient></defs>
@@ -78,7 +107,7 @@ export default function ThroughLens({chat}:{chat:string}){
     <path d="M440 150 Q500 112 560 150" fill="none" stroke="url(#fr-g)" strokeWidth="30" strokeLinecap="round"/>
     <path d="M52 110 L0 96 M948 110 L1000 96" stroke="#0b0d10" strokeWidth="26" strokeLinecap="round"/>
    </svg>
-  </div></div>
+  </div></div></div>
   <div className="tl-cta" data-cta>
    <small><span className="dot"/> Agenda tu cita</small>
    <h2>Ve el mundo<br/><em>con nitidez.</em></h2>
