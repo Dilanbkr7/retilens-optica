@@ -1,11 +1,10 @@
-import {Sora,Inter,Instrument_Serif} from 'next/font/google'
+import {Montserrat,Poppins} from 'next/font/google'
 import './style.css'
 
-// Tipografía: Sora (títulos, geométrica y contundente), Inter (texto) e
-// Instrument Serif en cursiva para los acentos.
-const head=Sora({subsets:['latin'],display:'swap',variable:'--f-head'})
-const body=Inter({subsets:['latin'],display:'swap',variable:'--f-body'})
-const serif=Instrument_Serif({subsets:['latin'],weight:'400',style:'italic',display:'swap',variable:'--f-serif'})
+// Tipografía del sistema: Montserrat (títulos, etiquetas y botones) y Poppins
+// (textos y acentos en cursiva).
+const head=Montserrat({subsets:['latin'],weight:['500','600','700','800'],style:['normal','italic'],display:'swap',variable:'--f-head'})
+const body=Poppins({subsets:['latin'],weight:['400','500','600'],style:['normal','italic'],display:'swap',variable:'--f-body'})
 
 export const metadata = {
  title:'Retilens Óptica | Contactología especializada en Quito',
@@ -13,5 +12,5 @@ export const metadata = {
  icons:{icon:'/hero/icono-64.png'},referrer:'no-referrer'
 }
 export default function Layout({children}:{children:React.ReactNode}){
- return <html lang="es-EC" className={`${head.variable} ${body.variable} ${serif.variable}`}><body>{children}</body></html>
+ return <html lang="es-EC" className={`${head.variable} ${body.variable}`}><body>{children}</body></html>
 }
