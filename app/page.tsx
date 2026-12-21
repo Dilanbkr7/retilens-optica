@@ -9,6 +9,7 @@ import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
 import Guide from './Guide'
 import WaIcon from './WaIcon'
+import Aurora from './Aurora'
 import './immersive.css'
 
 function Arrow({angle=0}){
@@ -56,7 +57,7 @@ export default function Home(){
   <Hero chat={chat}/>
   {/* Servicios y consulta sobre un azul difuminado que se mueve despacio. */}
   <div className="aurora" data-dark>
-   <div className="aurora-bg" aria-hidden><i/><i/><i/><i/></div>
+   <div className="aurora-bg" aria-hidden><Aurora/></div>
    <Services refCode={ref} active={topic}/>
    <Consulta/>
   </div>
