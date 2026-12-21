@@ -9,18 +9,20 @@ import Dust from './Dust'
  Sale de la pupila de la escena 1 y llega ya abierto y alineado: siete capas,
  cada una con el servicio que la cuida (enlaza a su tarjeta).
 */
-type Layer={id:string,name:string,service:string,href:string,ratio:number}
+type Layer={id:string,name:string,service:string,href:string,w:number,h:number}
 
-// ratio = alto / ancho de la imagen de cada capa (scripts/render-hero.cjs la genera).
+// w × h = tamaño en px de cada imagen (scripts/cut-layers.py las recorta de la
+// referencia). Las piezas conservan entre sí la proporción de la referencia.
 const LAYERS:Layer[]=[
- {id:'lagrima',name:'Película lagrimal',service:'Superficie ocular',href:'#s-lagrimal',ratio:.26},
- {id:'cornea',name:'Córnea',service:'Lentes de contacto',href:'#g-contacto',ratio:.32},
- {id:'iris',name:'Iris y pupila',service:'Examen visual',href:'#s-examen',ratio:.34},
- {id:'cristalino',name:'Cristalino',service:'Progresivos',href:'#g-optica',ratio:.4},
- {id:'vitreo',name:'Cuerpo vítreo',service:'Control de miopía',href:'#s-miopia',ratio:.5},
- {id:'retina',name:'Retina',service:'Rehabilitación',href:'#g-terapia',ratio:.46},
- {id:'esclera',name:'Esclera',service:'Prótesis oculares',href:'#s-protesis',ratio:.46},
+ {id:'lagrima',name:'Película lagrimal',service:'Superficie ocular',href:'#s-lagrimal',w:382,h:147},
+ {id:'cornea',name:'Córnea',service:'Lentes de contacto',href:'#g-contacto',w:414,h:172},
+ {id:'iris',name:'Iris y pupila',service:'Examen visual',href:'#s-examen',w:319,h:314},
+ {id:'cristalino',name:'Cristalino',service:'Progresivos',href:'#g-optica',w:380,h:138},
+ {id:'vitreo',name:'Cuerpo vítreo',service:'Control de miopía',href:'#s-miopia',w:320,h:250},
+ {id:'retina',name:'Retina',service:'Rehabilitación',href:'#g-terapia',w:400,h:208},
+ {id:'esclera',name:'Esclera',service:'Prótesis oculares',href:'#s-protesis',w:394,h:222},
 ]
+const WIDEST=Math.max(...LAYERS.map(l=>l.w))
 
 export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
  const root=useRef<HTMLDivElement>(null)
@@ -32,11 +34,11 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
   // Alturas y posiciones (en px) según el ancho del despiece.
   const geo={W:0,heights:[] as number[],open:[] as number[],closed:[] as number[],total:0,fit:1}
   function layout(){
-   const W=stack.clientWidth,gap=W*(innerWidth<800?.09:.05)
-   geo.W=W;geo.heights=LAYERS.map(l=>l.ratio*W)
+   const W=stack.clientWidth,gap=W*(innerWidth<800?.11:.08)
+   geo.W=W;geo.heights=LAYERS.map(l=>l.h/WIDEST*W)
    let y=0;geo.open=geo.heights.map(h=>{const top=y;y+=h+gap;return top});geo.total=y-gap
    // Cerrado: las capas se encajan como un ojo compacto.
-   const order=[0,.06,.12,.2,.3,.46,.5]
+   const order=[0,.08,.16,.3,.5,.72,.82]
    geo.closed=order.map(k=>k*W)
    stack.style.height=geo.total+'px'
    // Escala para ver el ojo abierto completo; las etiquetas se compensan para seguir legibles.
@@ -70,7 +72,7 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
   <Dust count={45}/>
   <div className="el-enter" data-enter><div className="el-cam" data-cam><div className="el-stack" data-stack>
    {LAYERS.map((layer,i)=><div key={layer.id} className="el-layer" data-layer data-side={i%2?'right':'left'}>
-    <div className="el-art" data-art aria-hidden><img src={`/hero/capa-${layer.id}.webp`} width={900} height={Math.round(900*layer.ratio)} alt="" loading="lazy" decoding="async"/></div>
+    <div className="el-art" data-art aria-hidden style={{width:`${layer.w/WIDEST*100}%`}}><img src={`/hero/capa-${layer.id}.webp`} width={layer.w} height={layer.h} alt="" loading="lazy" decoding="async"/></div>
     <div className="el-label" data-label><b>0{i+1}</b><span>{layer.name}</span><a href={layer.href}>{layer.service}</a></div>
    </div>)}
   </div></div></div>

@@ -40,5 +40,7 @@ El búho del logo (`app/Guide.tsx`) explica solo en el hero, con dos frases cort
 - Estilos en `app/immersive.css`. Motas de luz en canvas a media resolución (`app/Dust.tsx`).
 - Con "reducir movimiento" no hay pin ni animaciones: todo se ve quieto y completo.
 - `scripts/hero-assets.py` genera `public/hero/buho-192.webp` (búho con los azules oscuros aclarados para fondo oscuro) y `examen-960.webp`.
-- El ojo y las 7 capas ya vienen como imágenes (`public/hero/ojo-*.webp`, `capa-*.webp`): el navegador no dibuja nada al cargar. Se generan con `node scripts/render-hero.cjs` a partir de los pintores en canvas de `scripts/hero-paint/`. Si cambias un pintor, vuelve a correrlo.
+- El ojo y las 7 capas ya vienen como imágenes (`public/hero/ojo-*.webp`, `capa-*.webp`): el navegador no dibuja nada al cargar.
+  - El ojo se genera con `node scripts/render-hero.cjs` a partir de los pintores en canvas de `scripts/hero-paint/`. Si cambias un pintor, vuelve a correrlo.
+  - Las capas se recortan de la imagen de referencia (fondo azul oscuro) con `python3 scripts/cut-layers.py <referencia.png>` (OpenCV + NumPy). Si cambian sus tamaños, actualiza `w` y `h` en `LAYERS` de `app/EyeLayers.tsx`.
 - La foto del examen con luz azul muestra a una persona identificable: confirma su autorización antes de publicar.

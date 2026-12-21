@@ -51,9 +51,10 @@ header[data-tone=dark] nav.open{background:#031326}
 .el h2{font-size:clamp(38px,4.4vw,84px);margin:14px 0;color:#fff}
 .el h2 em{color:#7ff0e2}
 .el-cam{position:absolute;inset:0;z-index:2;transform-origin:50% 50%}
-.el-stack{position:relative;width:min(560px,70vw);margin:0 auto}
+.el-stack{position:relative;width:min(460px,70vw);margin:0 auto}
 .el-layer{position:absolute;left:0;right:0;top:0;transform-origin:50% 50%;will-change:transform,opacity}
-.el-art,.el-art img{width:100%;height:100%;display:block}
+.el-art{height:100%;margin:0 auto}
+.el-art img{width:100%;height:100%;display:block}
 .el-label{position:absolute;top:50%;translate:0 -50%;scale:var(--inv,1);display:flex;flex-direction:column;gap:3px;width:max-content;max-width:min(220px,18vw)}
 .el-label:before{content:'';position:absolute;top:7px;width:min(7vw,90px);height:1px;background:linear-gradient(90deg,#bfe9ff00,#bfe9ff66)}
 .el-layer[data-side=left] .el-label{transform-origin:100% 50%;right:calc(100% + min(8vw,110px));align-items:flex-end;text-align:right}
