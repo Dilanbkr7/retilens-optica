@@ -179,9 +179,11 @@ footer{background:#062847;color:#cfe2ee}
 /* ── Aurora: fondo azul difuminado en movimiento (servicios y consulta) ──
    Manchas con degradado radial (ya difuminadas, sin filtros en vivo) que se
    desplazan con transform; el fondo queda fijo a la pantalla mientras se baja. */
-.aurora{position:relative;background:#000a24;color:#e8f2fa;isolation:isolate}
+.aurora{position:relative;background:#02070f;color:#e8f2fa;isolation:isolate}
 .aurora-bg{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;pointer-events:none;z-index:-1}
 .aurora-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Entrada sin corte: sale del mismo azul noche de las capas y se abre al degradado. */
+.aurora:before{content:'';position:absolute;left:0;right:0;top:0;height:45svh;background:linear-gradient(#02070f 0,#02070fcc 30%,#02070f00);pointer-events:none}
 /* Paso suave al papel de la cita, sin corte brusco. */
 .aurora:after{content:'';display:block;height:32svh;background:linear-gradient(#000a2400,#e8e3db)}
 .aurora .sv,.aurora .cs,.aurora #consulta{background:none;position:relative}
