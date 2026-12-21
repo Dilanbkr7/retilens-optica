@@ -61,7 +61,7 @@ def lift_dark(arr):
 
 owl_fixed = Image.fromarray(lift_dark(adjusted).astype(np.uint8), "RGBA")
 owl_fixed.save(f"{out}buho-1254.webp", quality=88, method=6)
-owl_fixed.resize((640, 640), Image.LANCZOS).save(f"{out}buho-640.webp", quality=88, method=6)
+owl_fixed.resize((192, 192), Image.LANCZOS).save(f"{out}buho-192.webp", quality=88, method=6)
 logo_dark = Image.fromarray(lift_dark(np.array(logo).astype(np.float32)).astype(np.uint8), "RGBA")
 logo_dark.save(f"{out}logo-1536.webp", quality=88, method=6)
 logo_dark.resize((768, 512), Image.LANCZOS).save(f"{out}logo-768.webp", quality=88, method=6)

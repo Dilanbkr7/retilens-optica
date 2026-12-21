@@ -43,7 +43,7 @@ export default function Guide(){
   return ()=>{off();flight?.kill();removeEventListener('resize',resize)}
  },[])
  return <div ref={root} className="guide" data-side="left" aria-live="polite">
-  <div className="guide-bird" data-bird><img src="/hero/buho-640.webp" alt="Búho de Retilens" width="96" height="96"/></div>
+  <div className="guide-bird" data-bird><img src="/hero/buho-192.webp" alt="Búho de Retilens" width="96" height="96"/></div>
   <div className="guide-bubble" data-bubble><p/></div>
  </div>
 }

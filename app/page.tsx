@@ -47,7 +47,7 @@ export default function Home(){
  },[])
  const chat=whatsapp(ref,ref?topic:'')
  return <>
- <header data-tone={menu?'light':tone}><a className="brand" href="#inicio" onClick={()=>toggle(false)}><img src="/hero/buho-640.webp" alt="" width="46" height="46"/>Retilens <i>Óptica</i></a>
+ <header data-tone={menu?'light':tone}><a className="brand" href="#inicio" onClick={()=>toggle(false)}><img src="/hero/buho-192.webp" alt="" width="46" height="46"/>Retilens <i>Óptica</i></a>
  <nav className={menu?'open':''} onClick={()=>toggle(false)}><a href="#servicios">Servicios</a><a href="#consulta">En consulta</a><a href="#cita">Ubicación</a></nav>
  <a className="btn top" href={chat}>Pedir cita <Arrow angle={-45}/></a>
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>

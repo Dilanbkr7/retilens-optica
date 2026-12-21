@@ -39,5 +39,6 @@ El búho del logo (`app/Guide.tsx`) explica solo en el hero, con dos frases cort
 - Los enlaces de campaña con `#servicio` (por ejemplo `#esclerales`) llevan a la tarjeta de ese servicio y preparan el mensaje de WhatsApp.
 - Estilos en `app/immersive.css`. Motas de luz en canvas a media resolución (`app/Dust.tsx`).
 - Con "reducir movimiento" no hay pin ni animaciones: todo se ve quieto y completo.
-- `scripts/hero-assets.py` genera `public/hero/buho-640.webp` (búho con los azules oscuros aclarados para fondo oscuro) y `examen-960.webp`.
+- `scripts/hero-assets.py` genera `public/hero/buho-192.webp` (búho con los azules oscuros aclarados para fondo oscuro) y `examen-960.webp`.
+- El ojo y las 7 capas ya vienen como imágenes (`public/hero/ojo-*.webp`, `capa-*.webp`): el navegador no dibuja nada al cargar. Se generan con `node scripts/render-hero.cjs` a partir de los pintores en canvas de `scripts/hero-paint/`. Si cambias un pintor, vuelve a correrlo.
 - La foto del examen con luz azul muestra a una persona identificable: confirma su autorización antes de publicar.

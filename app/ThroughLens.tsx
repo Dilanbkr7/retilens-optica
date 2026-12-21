@@ -65,9 +65,9 @@ export default function ThroughLens({chat}:{chat:string}){
   <p className="tl-hint" data-blur-hint aria-hidden>Sin graduación</p>
   <div className="tl-floats" aria-hidden>
    <div className="tl-float tl-contact" data-float/>
-   <div className="tl-float tl-photo" data-float><img src="/mesa.webp" alt=""/></div>
+   <div className="tl-float tl-photo" data-float><img src="/mesa.webp" alt="" loading="lazy" decoding="async"/></div>
    <div className="tl-float tl-case" data-float><i/><i/></div>
-   <div className="tl-float tl-photo tl-photo-2" data-float><img src="/hero/examen-960.webp" alt=""/></div>
+   <div className="tl-float tl-photo tl-photo-2" data-float><img src="/hero/examen-960.webp" alt="" loading="lazy" decoding="async"/></div>
   </div>
   <div className="tl-glasses" data-glasses aria-hidden><div className="tl-tilt" data-tilt>
    {LENSES.map((l,i)=><div key={i} className="tl-window" data-window style={{left:l.x/10+'%',top:l.y/3.6+'%',width:l.w/10+'%',height:l.h/3.6+'%',borderRadius:`${l.r/l.w*100}% / ${l.r/l.h*100}%`}}><div className="tl-sharp"><Chart/></div></div>)}

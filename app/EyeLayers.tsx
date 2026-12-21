@@ -1,7 +1,6 @@
 'use client'
 import {useEffect,useRef,type RefObject} from 'react'
 import gsap from 'gsap'
-import {paintLayer} from './layerArt'
 import type {Scene} from './scrollStory'
 import Dust from './Dust'
 
@@ -12,7 +11,7 @@ import Dust from './Dust'
 */
 type Layer={id:string,name:string,service:string,href:string,ratio:number}
 
-// ratio = alto / ancho del dibujo de cada capa (layerArt.ts).
+// ratio = alto / ancho de la imagen de cada capa (scripts/render-hero.cjs la genera).
 const LAYERS:Layer[]=[
  {id:'lagrima',name:'Película lagrimal',service:'Superficie ocular',href:'#s-lagrimal',ratio:.26},
  {id:'cornea',name:'Córnea',service:'Lentes de contacto',href:'#g-contacto',ratio:.32},
@@ -25,8 +24,6 @@ const LAYERS:Layer[]=[
 
 export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
  const root=useRef<HTMLDivElement>(null)
- // Cada capa se pinta una vez en su canvas.
- useEffect(()=>{root.current!.querySelectorAll<HTMLCanvasElement>('[data-art] canvas').forEach((cv,i)=>paintLayer(cv,LAYERS[i].id,LAYERS[i].ratio))},[])
 
  useEffect(()=>{
   const stage=root.current!
@@ -57,7 +54,7 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
    layers.forEach((l,i)=>tl.fromTo(l,{y:()=>geo.closed[i]},{y:()=>geo.open[i],duration:.26,ease:'power3.out'},at-.3+i*.008))
    tl.fromTo($$('[data-label]'),{autoAlpha:0,x:(i:number)=>i%2?-24:24},{autoAlpha:1,x:0,duration:.08,stagger:.01,ease:'power2.out'},at-.17)
    // Las capas laten apenas, como si estuvieran vivas.
-   const idle=layers.map((l,i)=>gsap.to(l.querySelector('canvas'),{y:-6-i%3*3,rotation:i%2?.8:-.8,duration:2.6+i*.3,yoyo:true,repeat:-1,ease:'sine.inOut'}))
+   const idle=layers.map((l,i)=>gsap.to(l.querySelector('img'),{y:-6-i%3*3,rotation:i%2?.8:-.8,duration:2.6+i*.3,yoyo:true,repeat:-1,ease:'sine.inOut'}))
    // Mouse: cada capa se desplaza según su lugar en la pila (2.5D).
    const movers=layers.map((l,i)=>({x:gsap.quickTo(l.querySelector('[data-art]'),'x',{duration:.9}),d:(i-3)*7}))
    const point=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;const nx=e.clientX/innerWidth-.5;for(const m of movers)m.x(nx*m.d)}
@@ -73,7 +70,7 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
   <Dust count={45}/>
   <div className="el-enter" data-enter><div className="el-cam" data-cam><div className="el-stack" data-stack>
    {LAYERS.map((layer,i)=><div key={layer.id} className="el-layer" data-layer data-side={i%2?'right':'left'}>
-    <div className="el-art" data-art aria-hidden><canvas/></div>
+    <div className="el-art" data-art aria-hidden><img src={`/hero/capa-${layer.id}.webp`} width={900} height={Math.round(900*layer.ratio)} alt="" loading="lazy" decoding="async"/></div>
     <div className="el-label" data-label><span>{layer.name}</span><a href={layer.href}>{layer.service} ↓</a></div>
    </div>)}
   </div></div></div>

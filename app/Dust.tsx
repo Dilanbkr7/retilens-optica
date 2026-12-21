@@ -16,7 +16,11 @@ export default function Dust({count=70}:{count?:number}){
   grad.addColorStop(0,'rgba(190,250,255,1)');grad.addColorStop(.35,'rgba(90,200,255,.45)');grad.addColorStop(1,'rgba(40,120,255,0)')
   sc.fillStyle=grad;sc.fillRect(0,0,32,32)
   function size(){const r=canvas.getBoundingClientRect();w=canvas.width=Math.round(r.width/2);h=canvas.height=Math.round(r.height/2)}
+  // Si la escena que la contiene está oculta (autoAlpha de GSAP), no se dibuja.
+  const host=canvas.parentElement!
   function draw(t:number){
+   frame=visible?requestAnimationFrame(draw):0
+   if(host.style.visibility==='hidden')return
    ctx.clearRect(0,0,w,h)
    const sy=window.scrollY
    for(const d of dots){
@@ -26,7 +30,6 @@ export default function Dust({count=70}:{count?:number}){
     ctx.globalAlpha=.25+.55*d.z*(.6+.4*Math.sin(t*.002+d.p))
     ctx.drawImage(sprite,x-s/2,y-s/2,s,s)
    }
-   frame=visible?requestAnimationFrame(draw):0
   }
   const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!frame)frame=requestAnimationFrame(draw)})
   size();io.observe(canvas);addEventListener('resize',size)

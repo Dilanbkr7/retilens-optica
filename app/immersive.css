@@ -24,11 +24,10 @@ header[data-tone=dark] nav.open{background:#031326}
 @media(prefers-reduced-motion:reduce){.guide{display:none}}
 
 /* ── Escena 1: el ojo ──────────────────────────────────────────────────── */
-.em{background:#120806;color:#fff}
-.em-eye,.em-look,.em-eye canvas{position:absolute;inset:0;width:100%;height:100%}
+.em{background:radial-gradient(ellipse at 50% 45%,#7a4535,#1d0d09 75%);color:#fff}
+.em-eye,.em-look,.em-eye img{position:absolute;inset:0;width:100%;height:100%}
+.em-eye img{object-fit:cover;object-position:50% 50%}
 .em-eye{will-change:transform}
-.em:not([data-ready]) canvas{opacity:0}
-.em canvas{transition:opacity .8s}
 .em-pupil{position:absolute;border-radius:50%;background:radial-gradient(circle,#000 0 82%,#000a 92%,#0000 100%)}
 .em-shade{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(0deg,#0a0403f0 0,#0a040399 26%,#0a040300 52%),linear-gradient(90deg,#0a0403cc,#0a040300 45%)}
 .em-copy{position:absolute;z-index:5;left:var(--pad);bottom:9svh;max-width:min(620px,86vw)}
@@ -54,7 +53,7 @@ header[data-tone=dark] nav.open{background:#031326}
 .el-cam{position:absolute;inset:0;z-index:2;transform-origin:50% 50%}
 .el-stack{position:relative;width:min(560px,70vw);margin:0 auto}
 .el-layer{position:absolute;left:0;right:0;top:0;transform-origin:50% 50%;will-change:transform,opacity}
-.el-art,.el-art canvas{width:100%;height:100%;display:block}
+.el-art,.el-art img{width:100%;height:100%;display:block}
 .el-label{position:absolute;top:50%;translate:0 -50%;scale:var(--inv,1);display:flex;flex-direction:column;gap:4px;width:max-content;max-width:min(240px,20vw)}
 .el-label:before{content:'';position:absolute;top:50%;width:min(9vw,120px);height:1px;background:#bfe9ff99}
 .el-layer[data-side=left] .el-label{transform-origin:100% 50%;right:calc(100% + min(10vw,140px));align-items:flex-end;text-align:right}
@@ -137,6 +136,7 @@ footer{background:#062847;color:#cfe2ee}
  .guide-bubble{top:-26px;padding:12px 14px}.guide-bubble p{font-size:13.5px}
  .guide[data-side=left] .guide-bubble{right:42px}.guide[data-side=right] .guide-bubble{left:42px}
  .em h1{font-size:clamp(42px,12vw,64px)}
+ .em-eye img{object-position:50% 42%}
  .em-copy{bottom:5svh}.em-copy p{font-size:15px}
  .em-cue{display:none}
  .el-intro{top:12svh}
