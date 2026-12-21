@@ -47,14 +47,17 @@ export default function EyeMacro({chat,scene}:{chat:string,scene:RefObject<Scene
   const ro=new ResizeObserver(()=>{cancelAnimationFrame(queued);queued=requestAnimationFrame(layout)})
   ro.observe(img)
   scene.current={layout,build(tl,at){
-   const zoom=()=>Math.max(w,h)/(geometry(w,h).R*.27)
+   // La cámara se acerca poco (escalas grandes revientan la memoria de la GPU y el
+   // ojo vuelve pintado a pedazos al subir); la pupila crece hasta tapar la pantalla.
+   const EYE_ZOOM=3
+   const cover=()=>Math.hypot(w,h)*1.15/(geometry(w,h).R*2*.27*1.08)/EYE_ZOOM
    tl.to($$('[data-copy] > *'),{autoAlpha:0,y:-40,duration:.2,stagger:.025,ease:'power2.in'},at)
     .to($('[data-cue]'),{autoAlpha:0,duration:.1},at)
     // La pupila se dilata y la cámara entra en ella.
     .fromTo(pupil,{autoAlpha:0},{autoAlpha:1,duration:.06,ease:'none'},at+.02)
     .to(pupil,{scale:1.7,duration:.3,ease:'power2.out'},at+.03)
-    .to(eye,{scale:()=>zoom()*1.3,duration:.6,ease:'power3.in'},at+.18)
-    .to(pupil,{scale:zoom,duration:.6,ease:'power3.in'},at+.18)
+    .to(eye,{scale:EYE_ZOOM,duration:.6,ease:'power3.in'},at+.18)
+    .to(pupil,{scale:cover,duration:.5,ease:'power3.in'},at+.18)
     .to(stage,{autoAlpha:0,duration:.12,ease:'none'},at+.72)
    // Mouse: el ojo apenas sigue al puntero.
    const look={x:gsap.quickTo($('[data-look]'),'x',{duration:.9}),y:gsap.quickTo($('[data-look]'),'y',{duration:.9})}
