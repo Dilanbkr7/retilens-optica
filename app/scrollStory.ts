@@ -17,13 +17,21 @@ export type Scene={layout:()=>void,build:(tl:gsap.core.Timeline,at:number)=>(()=
 export function storyTimeline(stage:HTMLElement,stops:string[],screensPerStop=1,{last:final=false}:{last?:boolean}={}){
  gsap.registerPlugin(ScrollTrigger,ScrollToPlugin,Observer)
  const last=stops.length-1
- let busy=false,at=0
+ let busy=false,at=0,settled=0
+ // En iPhone la barra del navegador cambia el alto al subir: no se recalcula por eso.
+ ScrollTrigger.config({ignoreMobileResize:true})
  const st=()=>tl.scrollTrigger!
  const yOf=(i:number)=>st().start+(st().end-st().start)*i/last
  const go=(y:number,i:number)=>{
   at=i;busy=true
   gsap.to(window,{scrollTo:{y,autoKill:false},duration:.65,ease:'power2.inOut',overwrite:true,
-   onComplete:()=>{gsap.delayedCall(.35,()=>{busy=false})}})
+   onComplete:()=>{
+    // Si algo movió la página en el camino (la barra del navegador en iPhone),
+    // se corrige al punto exacto de la parada antes de soltar el control.
+    const exact=i===last&&y>st().end?y:yOf(i)
+    if(Math.abs(scrollY-exact)>2)scrollTo(0,exact)
+    gsap.delayedCall(.45,()=>{busy=false;settled=performance.now()})
+   }})
  }
  // Gesto hacia abajo: siguiente parada; desde la última, a la sección de abajo.
  const next=()=>{if(busy)return;if(at<last)go(yOf(at+1),at+1);else go(st().end+innerHeight,last)}
@@ -44,7 +52,8 @@ export function storyTimeline(stage:HTMLElement,stops:string[],screensPerStop=1,
   onUpdate:self=>{
    guide.say(stops[Math.round(self.progress*last)])
    sync()
-   if(busy)return
+   // Justo después de un viaje, el rebote o la inercia no cuentan como gesto nuevo.
+   if(busy||performance.now()-settled<700)return
    // Entró con scroll nativo (desde abajo, o un enlace): se queda en la primera
    // parada que alcanzó, sin pasar de largo, y frena el impulso.
    const p=self.progress*last

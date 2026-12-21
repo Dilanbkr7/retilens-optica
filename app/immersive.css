@@ -215,3 +215,11 @@ footer{background:#062847;color:#cfe2ee}
 .sv-ask{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:40px;color:#25d366;background:#25d3661a;box-shadow:inset 0 0 0 1px #25d36659;filter:none;transition:background .2s,color .2s}
 .sv-ask:hover{background:#25d366;color:#04230f;text-decoration:none}
 .aurora .sv-ask:hover{color:#04230f}
+
+/* Botones: una sola línea, ícono y texto centrados entre sí. */
+.btn{white-space:nowrap;line-height:1;align-items:center}
+.btn svg{display:block}
+@media(max-width:800px){header .btn.top.wa{padding:10px 13px;font-size:13px;gap:6px}}
+@media(max-width:380px){header .btn.top.wa{padding:9px 11px;font-size:12px;gap:5px}header .btn.top.wa svg{display:block;width:15px;height:15px}.brand{font-size:18px}}
+/* Etiquetas de las capas en celular: espaciado más corto para que no se partan. */
+@media(max-width:800px){.el-label a{letter-spacing:.6px}.el-label b{letter-spacing:.6px}}
