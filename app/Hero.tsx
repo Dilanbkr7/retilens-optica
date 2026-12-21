@@ -24,7 +24,7 @@ export default function Hero({chat}:{chat:string}){
    ScrollTrigger.addEventListener('refreshInit',layout)
    const tl=storyTimeline(stage,['hola','abierto'],1,{last:true})
    const undo=[macro.current?.build(tl,0),layers.current?.build(tl,1)]
-   return ()=>{undo.forEach(u=>u&&u());ScrollTrigger.removeEventListener('refreshInit',layout);delete stage.dataset.motion}
+   return ()=>{(tl as typeof tl & {release?:()=>void}).release?.();undo.forEach(u=>u&&u());ScrollTrigger.removeEventListener('refreshInit',layout);delete stage.dataset.motion}
   })
   return ()=>media.revert()
  },[])
