@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "check": "tsc --noEmit && next build",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "demo": "next build && npx -y firebase-tools hosting:channel:deploy demo --expires 7d",
+    "deploy": "next build && npx -y firebase-tools deploy --only hosting"
   },
   "keywords": [],
   "author": "",

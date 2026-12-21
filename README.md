@@ -14,7 +14,10 @@ Abre http://localhost:3000 y detén el servidor con Ctrl+C. Si el puerto está o
 - app/page.tsx coordina foto, anillo y cristal con GSAP. El modo de movimiento reducido desactiva el efecto.
 - public contiene dos PNG recreados desde el anuncio, pendientes de aprobación de marca. Usa el logo completo en fondo claro.
 - app/firestore.ts permite inicializar Firestore bajo demanda. En .env.local se pueden definir NEXT_PUBLIC_FIREBASE_PROJECT_ID, NEXT_PUBLIC_FIREBASE_APP_ID y NEXT_PUBLIC_FIREBASE_API_KEY con la configuración web del proyecto. No incluyas claves privadas. La portada no consulta ni guarda datos.
-- npm run build exporta out. firebase.json apunta a esa carpeta. Para publicar en un sitio nuevo, confirma el ID del proyecto y su sitio predeterminado antes de ejecutar npx firebase-tools login y luego npx firebase-tools deploy --only hosting --project ID_DEL_PROYECTO. El despliegue reemplaza el contenido del sitio seleccionado. El dominio se conecta desde Firebase Hosting con los registros DNS que indique la consola.
+- Publicar en Firebase Hosting (`firebase.json` sirve la carpeta `out` con caché larga para `_next/static` e imágenes, y sin caché para el HTML):
+  1. Una sola vez: `npx -y firebase-tools login` y `npx -y firebase-tools use --add` (elige el proyecto de Firebase; queda guardado en `.firebaserc`).
+  2. Vista previa temporal, para revisar o mostrar al cliente: `npm run demo`. Crea un enlace `https://<proyecto>--demo-xxxx.web.app` que dura 7 días y no toca el sitio principal.
+  3. Sitio principal: `npm run deploy` (publica en `https://<proyecto>.web.app`; reemplaza lo que haya ahí). El dominio propio se conecta desde Firebase Hosting con los registros DNS que indique la consola.
 
 Antes de publicar confirma el punto exacto del mapa, los servicios y el uso del logo. El mapa actual busca la intersección. No se incluyen horarios, condiciones bancarias ni acreditaciones comerciales.
 
