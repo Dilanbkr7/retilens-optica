@@ -2,6 +2,7 @@
 import {useEffect,useRef} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
+import WaIcon from './WaIcon'
 
 /*
  Cita · A través del lente (sin fijar el scroll).
@@ -112,7 +113,7 @@ export default function ThroughLens({chat}:{chat:string}){
    <small><span className="dot"/> Agenda tu cita</small>
    <h2>Ve el mundo<br/><em>con nitidez.</em></h2>
    <p>Av. del Maestro y Río Putumayo, esquina. Frente a Teventas. Aceptamos tarjetas de crédito y débito.</p>
-   <div className="links"><a className="btn" href={chat}>Cita por WhatsApp</a><a className="more" href="tel:+593997053656">099 705 3656</a><a className="more" href="https://www.google.com/maps/search/?api=1&query=Av.+del+Maestro+y+R%C3%ADo+Putumayo+Quito+Ecuador">Ver en Maps</a></div>
+   <div className="links"><a className="btn wa" href={chat}><WaIcon/>Cita por WhatsApp</a><a className="more" href="tel:+593997053656">099 705 3656</a><a className="more" href="https://www.google.com/maps/search/?api=1&query=Av.+del+Maestro+y+R%C3%ADo+Putumayo+Quito+Ecuador">Ver en Maps</a></div>
   </div>
  </section>
 }

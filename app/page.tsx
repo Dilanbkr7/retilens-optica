@@ -8,6 +8,7 @@ import Services from './Services'
 import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
 import Guide from './Guide'
+import WaIcon from './WaIcon'
 import './immersive.css'
 
 function Arrow({angle=0}){
@@ -49,7 +50,7 @@ export default function Home(){
  return <>
  <header data-tone={menu?'light':tone}><a className="brand" href="#inicio" onClick={()=>toggle(false)}><img src="/hero/buho-192.webp" alt="" width="46" height="46"/>Retilens <i>Óptica</i></a>
  <nav className={menu?'open':''} onClick={()=>toggle(false)}><a href="#servicios">Servicios</a><a href="#consulta">En consulta</a><a href="#cita">Ubicación</a></nav>
- <a className="btn top" href={chat}>Pedir cita <Arrow angle={-45}/></a>
+ <a className="btn top wa" href={chat}><WaIcon/>Pedir cita</a>
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>
  <main>
   <Hero chat={chat}/>

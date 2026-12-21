@@ -1,5 +1,6 @@
 import type {ReactNode,CSSProperties} from 'react'
 import {services,whatsapp} from './catalog'
+import WaIcon from './WaIcon'
 
 /*
  Servicios, sin pantallas fijas: cuatro grupos, cada uno con su color, su
@@ -39,7 +40,6 @@ export const GROUPS:Group[]=[
 
 const find=(id:string)=>services.find(s=>s[0]===id)!
 
-function Arrow(){return <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" style={{transform:'rotate(-45deg)'}}><path stroke="currentColor" strokeWidth="1.8" d="M3 12h17m-7-7 7 7-7 7"/></svg>}
 
 export default function Services({refCode,active}:{refCode:string,active:string}){
  return <section className="sv" id="servicios" aria-labelledby="sv-title">
@@ -62,7 +62,7 @@ export default function Services({refCode,active}:{refCode:string,active:string}
     {g.ids.map(id=>{const [,name,desc]=find(id);return <li key={id} id={'s-'+id} className="sv-card" data-reveal data-active={active===name?'':undefined}>
      <h4>{name}</h4>
      <p>{desc}</p>
-     <a className="sv-ask" href={whatsapp(refCode,name)}>Consultar por WhatsApp <Arrow/></a>
+     <a className="sv-ask" href={whatsapp(refCode,name)}><WaIcon/>Consultar por WhatsApp</a>
     </li>})}
    </ul>
   </div>)}

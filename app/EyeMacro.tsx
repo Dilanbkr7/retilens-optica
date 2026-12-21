@@ -2,6 +2,7 @@
 import {useEffect,useRef,type RefObject} from 'react'
 import gsap from 'gsap'
 import type {Scene} from './scrollStory'
+import WaIcon from './WaIcon'
 
 /*
  Escena 1 del hero · El ojo.
@@ -77,7 +78,7 @@ export default function EyeMacro({chat,scene}:{chat:string,scene:RefObject<Scene
    <small><span className="dot"/> Retilens Óptica · Quito</small>
    <h1>Tus ojos,<br/><em>en primer plano.</em></h1>
    <p>Contactología, examen visual y óptica en Quito.</p>
-   <div className="links"><a className="btn" href={chat}>Cita por WhatsApp</a></div>
+   <div className="links"><a className="btn wa" href={chat}><WaIcon/>Cita por WhatsApp</a></div>
   </div>
   <div className="em-cue" data-cue aria-hidden><span/>Baja y descubre</div>
  </div>
