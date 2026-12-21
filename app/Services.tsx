@@ -11,28 +11,28 @@ type Group={id:string,name:string,line:string,tone:string,ids:string[],visual:Re
 const photo=(src:string,alt:string,pos='50% 50%')=><img src={src} alt={alt} loading="lazy" style={{objectPosition:pos}}/>
 
 const GLASSES=<svg viewBox="0 0 320 240" role="img" aria-label="Lentes con lunas graduadas">
- <defs><linearGradient id="sv-l" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".9"/><stop offset=".5" stopColor="#ffe3a8" stopOpacity=".35"/><stop offset="1" stopColor="#c97a12" stopOpacity=".55"/></linearGradient></defs>
- <rect width="320" height="240" fill="#fdf3e1"/>
- <circle cx="250" cy="50" r="90" fill="#ffd27a" opacity=".45"/>
+ <defs><linearGradient id="sv-l" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".9"/><stop offset=".5" stopColor="#9fe9ff" stopOpacity=".35"/><stop offset="1" stopColor="#0a5cff" stopOpacity=".55"/></linearGradient></defs>
+ <rect width="320" height="240" fill="#071d3a"/>
+ <circle cx="250" cy="50" r="90" fill="#00c8ff" opacity=".35"/>
  <g transform="translate(20 86)">
-  <rect x="8" y="8" width="120" height="84" rx="32" fill="url(#sv-l)" stroke="#2b1a08" strokeWidth="10"/>
-  <rect x="152" y="8" width="120" height="84" rx="32" fill="url(#sv-l)" stroke="#2b1a08" strokeWidth="10"/>
-  <path d="M128 40 Q140 26 152 40" fill="none" stroke="#2b1a08" strokeWidth="9" strokeLinecap="round"/>
+  <rect x="8" y="8" width="120" height="84" rx="32" fill="url(#sv-l)" stroke="#dff4ff" strokeWidth="10"/>
+  <rect x="152" y="8" width="120" height="84" rx="32" fill="url(#sv-l)" stroke="#dff4ff" strokeWidth="10"/>
+  <path d="M128 40 Q140 26 152 40" fill="none" stroke="#dff4ff" strokeWidth="9" strokeLinecap="round"/>
   <path d="M26 30 Q56 16 88 22 M170 30 Q200 16 232 22" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".8"/>
  </g>
 </svg>
 
 export const GROUPS:Group[]=[
- {id:'contacto',name:'Lentes de contacto',tone:'#00a3a3',ids:['contacto','esclerales','multifocales','cuidado'],
+ {id:'contacto',name:'Lentes de contacto',tone:'#00e1ff',ids:['contacto','esclerales','multifocales','cuidado'],
   line:'Adaptamos el lente a tu córnea, desde lentes blandos hasta esclerales, y te enseñamos a usarlo.',
   visual:photo('/colocar.webp','Práctica de colocación frente al espejo del consultorio','50% 22%')},
- {id:'salud',name:'Salud visual',tone:'#2a6cff',ids:['examen','lagrimal','miopia'],
+ {id:'salud',name:'Salud visual',tone:'#00a8ff',ids:['examen','lagrimal','miopia'],
   line:'Revisamos cómo ves y cómo está la superficie de tu ojo, y seguimos tu graduación en el tiempo.',
   visual:photo('/lagrima.webp','Evaluación con tira de medición lagrimal','55% 30%')},
- {id:'optica',name:'Lentes y monturas',tone:'#e08a00',ids:['progresivos','fotocromaticos','armazones'],
+ {id:'optica',name:'Lentes y monturas',tone:'#1a73ff',ids:['progresivos','fotocromaticos','armazones'],
   line:'Lunas y armazones elegidos según tu receta y lo que haces cada día.',
   visual:GLASSES},
- {id:'terapia',name:'Terapia y rehabilitación',tone:'#8a4dff',ids:['terapia','rehabilitacion','protesis'],
+ {id:'terapia',name:'Terapia y rehabilitación',tone:'#2f3dff',ids:['terapia','rehabilitacion','protesis'],
   line:'Acompañamiento cuando tu visión necesita entrenamiento, apoyos o una adaptación especial.',
   visual:photo('/practica.webp','Práctica con el espejo de mesa')},
 ]

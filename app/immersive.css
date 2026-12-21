@@ -212,3 +212,4 @@ footer{background:#062847;color:#cfe2ee}
 .aurora .sv-visual{box-shadow:0 30px 60px #0008;outline-color:color-mix(in srgb,var(--tone) 55%,#071d3a)}
 .aurora .cs-photo{box-shadow:0 30px 60px #0007}
 @media(prefers-reduced-motion:reduce){.aurora-bg i,.aurora h2{animation:none}}
+.aurora .sv-num{text-shadow:0 1px 3px #000a}
