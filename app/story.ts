@@ -9,7 +9,7 @@ export const BEATS:Beat[]=[
  // Escena 1 · El ojo
  {id:'hola',text:'Baja y descubre lo que tus ojos esconden.',x:80,y:24,mx:82,my:15,side:'left'},
  // Escena 2 · El despiece
- {id:'abierto',text:'7 capas. Cada una con quien la cuide. Toca la tuya.',x:88,y:84,mx:14,my:93,side:'left',mside:'right'},
+ {id:'abierto',text:'Cada capa, su experto.',x:88,y:84,mx:29,my:87,side:'left',mside:'right'},
 ]
 
 type Listener=(beat:number)=>void

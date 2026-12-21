@@ -44,7 +44,7 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
    // Escala para ver el ojo abierto completo; las etiquetas se compensan para seguir legibles.
    // Espacio libre: bajo el menú y, en celular, sobre el búho (que habla abajo).
    const vh=stage.clientHeight,mobile=innerWidth<800
-   const top=mobile?84:Math.max(80,vh*.1),bottom=mobile?Math.min(190,vh*.24):vh*.06
+   const top=mobile?84:Math.max(80,vh*.1),bottom=mobile?vh*.2:vh*.06
    const room=vh-top-bottom
    geo.fit=Math.min(1,room/geo.total)
    geo.top=top+(room-geo.total*geo.fit)/2
