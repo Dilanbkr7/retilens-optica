@@ -32,7 +32,7 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
   const $=(s:string)=>stage.querySelector<HTMLElement>(s)!,$$=(s:string)=>Array.from(stage.querySelectorAll<HTMLElement>(s))
   const layers=$$('[data-layer]'),cam=$('[data-cam]'),stack=$('[data-stack]')
   // Alturas y posiciones (en px) según el ancho del despiece.
-  const geo={W:0,heights:[] as number[],open:[] as number[],closed:[] as number[],total:0,fit:1}
+  const geo={W:0,heights:[] as number[],open:[] as number[],closed:[] as number[],total:0,fit:1,top:0}
   function layout(){
    const W=stack.clientWidth,gap=W*(innerWidth<800?.11:.08)
    geo.W=W;geo.heights=LAYERS.map(l=>l.h/WIDEST*W)
@@ -42,14 +42,20 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
    geo.closed=order.map(k=>k*W)
    stack.style.height=geo.total+'px'
    // Escala para ver el ojo abierto completo; las etiquetas se compensan para seguir legibles.
-   geo.fit=Math.min(1,stage.clientHeight*(innerWidth<800?.72:.8)/geo.total)
+   // Espacio libre: bajo el menú y, en celular, sobre el búho (que habla abajo).
+   const vh=stage.clientHeight,mobile=innerWidth<800
+   const top=mobile?84:Math.max(80,vh*.1),bottom=mobile?Math.min(190,vh*.24):vh*.06
+   const room=vh-top-bottom
+   geo.fit=Math.min(1,room/geo.total)
+   geo.top=top+(room-geo.total*geo.fit)/2
    stage.style.setProperty('--inv',String(1/geo.fit))
    layers.forEach((l,i)=>{l.style.height=geo.heights[i]+'px'})
   }
   layout()
   scene.current={layout,build(tl,at){
    const vh=()=>stage.clientHeight
-   const openY=()=>(vh()/2-geo.total/2)*geo.fit+vh()*.025
+   // La cámara escala desde el centro: así la pila abierta empieza en geo.top.
+   const openY=()=>geo.top-vh()/2*(1-geo.fit)
    // Sale de la oscuridad de la pupila: el despiece llega ya alineado y completo.
    tl.fromTo(stage,{autoAlpha:0},{autoAlpha:1,duration:.1,ease:'none'},at-.32)
     .fromTo(cam,{y:openY,x:0,scale:()=>geo.fit*.25,rotation:-8},{y:openY,x:0,scale:()=>geo.fit,rotation:0,duration:.3,ease:'power3.out'},at-.32)
