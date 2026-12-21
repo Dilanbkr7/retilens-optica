@@ -9,7 +9,7 @@ import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
 import Guide from './Guide'
 import WaIcon from './WaIcon'
-import Aurora from './Aurora'
+import ShaderWaves from './ShaderWaves'
 import './immersive.css'
 
 function Arrow({angle=0}){
@@ -55,14 +55,14 @@ export default function Home(){
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>
  <main>
   <Hero chat={chat}/>
-  {/* Servicios y consulta sobre un azul difuminado que se mueve despacio. */}
+  {/* Todo lo que sigue al ojo va sobre ondas de color que fluyen. */}
   <div className="aurora" data-dark>
-   <div className="aurora-bg" aria-hidden><Aurora/></div>
+   <div className="aurora-bg" aria-hidden><ShaderWaves/></div>
    <Services refCode={ref} active={topic}/>
    <Consulta/>
+   <ThroughLens chat={chat}/>
+   <footer>Retilens Óptica · Quito <a href="#inicio">Volver arriba <Arrow angle={-90}/></a></footer>
   </div>
-  <ThroughLens chat={chat}/>
  </main>
- <Guide/>
- <footer>Retilens Óptica · Quito <a href="#inicio">Volver arriba <Arrow angle={-90}/></a></footer></>
+ <Guide/></>
 }
