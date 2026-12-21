@@ -9,7 +9,7 @@ import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
 import Guide from './Guide'
 import WaIcon from './WaIcon'
-import ShaderWaves from './ShaderWaves'
+import Galaxy from './Galaxy'
 import './immersive.css'
 
 function Arrow({angle=0}){
@@ -55,9 +55,13 @@ export default function Home(){
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>
  <main>
   <Hero chat={chat}/>
-  {/* Todo lo que sigue al ojo va sobre ondas de color que fluyen. */}
+  {/* Todo lo que sigue al ojo va sobre una galaxia oscura que viaja despacio. */}
   <div className="aurora" data-dark>
-   <div className="aurora-bg" aria-hidden><ShaderWaves/></div>
+   <div className="aurora-bg" aria-hidden>
+    <Galaxy density={0.6} glowIntensity={0.4} flareIntensity={1.2} starSpeed={3} mouseRepulsion={false} clickWarp
+     hueShift={88} starSize={0.95} speed={0.5} layers={6} dpr={1.25}
+     starColors={['#ffffff','#cdeeff','#5cc8ff','#7ff0e2']}/>
+   </div>
    <Services refCode={ref} active={topic}/>
    <Consulta/>
    <ThroughLens chat={chat}/>

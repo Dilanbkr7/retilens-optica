@@ -176,13 +176,11 @@ footer{background:#062847;color:#cfe2ee}
  .tl{height:auto;min-height:100svh;padding-bottom:40px}.tl-cta{position:relative;right:auto;top:auto;translate:none;margin:62svh auto 0;width:min(560px,90vw)}
 }
 
-/* ── Fondo de ondas (todo lo que sigue al ojo) ──
-   Manchas con degradado radial (ya difuminadas, sin filtros en vivo) que se
-   desplazan con transform; el fondo queda fijo a la pantalla mientras se baja. */
+/* ── Fondo galaxia (todo lo que sigue al ojo) ──
+   Galaxy de React Bits sobre un azul noche; queda fijo a la pantalla mientras se baja. */
 .aurora{position:relative;background:#02070f;color:#e8f2fa;isolation:isolate}
 .aurora-bg{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;pointer-events:none;z-index:-1}
-.waves-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(ellipse 90% 70% at 30% 30%,#0a3a9a,#031437 55%,#010816)}
-.waves-canvas.gl{background:#010816}
+.aurora-bg{background:radial-gradient(ellipse 120% 80% at 70% 20%,#06204f 0,#031233 40%,#01060f 85%)}
 /* Entrada sin corte: sale del mismo azul noche de las capas y se abre al degradado. */
 .aurora:before{content:'';position:absolute;left:0;right:0;top:0;height:45svh;background:linear-gradient(#02070f 0,#02070fcc 30%,#02070f00);pointer-events:none}
 /* Paso suave al papel de la cita, sin corte brusco. */
