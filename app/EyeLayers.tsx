@@ -71,7 +71,7 @@ export default function EyeLayers({scene}:{scene:RefObject<Scene|null>}){
   <div className="el-enter" data-enter><div className="el-cam" data-cam><div className="el-stack" data-stack>
    {LAYERS.map((layer,i)=><div key={layer.id} className="el-layer" data-layer data-side={i%2?'right':'left'}>
     <div className="el-art" data-art aria-hidden><img src={`/hero/capa-${layer.id}.webp`} width={900} height={Math.round(900*layer.ratio)} alt="" loading="lazy" decoding="async"/></div>
-    <div className="el-label" data-label><span>{layer.name}</span><a href={layer.href}>{layer.service} ↓</a></div>
+    <div className="el-label" data-label><b>0{i+1}</b><span>{layer.name}</span><a href={layer.href}>{layer.service}</a></div>
    </div>)}
   </div></div></div>
  </div>
