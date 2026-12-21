@@ -53,8 +53,12 @@ export default function Home(){
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>
  <main>
   <Hero chat={chat}/>
-  <Services refCode={ref} active={topic}/>
-  <Consulta/>
+  {/* Servicios y consulta sobre un azul difuminado que se mueve despacio. */}
+  <div className="aurora" data-dark>
+   <div className="aurora-bg" aria-hidden><i/><i/><i/><i/></div>
+   <Services refCode={ref} active={topic}/>
+   <Consulta/>
+  </div>
   <ThroughLens chat={chat}/>
  </main>
  <Guide/>
