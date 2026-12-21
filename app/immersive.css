@@ -100,26 +100,6 @@ footer{background:#062847;color:#cfe2ee}
 .sv{background:#f5f8fa;padding-block:clamp(70px,9vw,150px)}
 .sv-head{max-width:760px}
 .sv-head h2{margin:18px 0 22px}
-.sv-index{position:sticky;top:78px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 20px;padding:10px 0;background:linear-gradient(#f5f8fa 75%,#f5f8fa00)}
-.sv-index a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:40px;background:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tone) 40%,#fff);font-weight:700;font-size:14px;color:var(--ink);transition:.2s}
-.sv-index a b{color:var(--tone);font-size:12px}
-.sv-index a:hover{background:var(--tone);color:#fff}.sv-index a:hover b{color:#fff}
-.sv-group{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,4vw,80px);padding:clamp(40px,5vw,80px) 0;border-top:1px solid #06284714;scroll-margin-top:140px}
-.sv-intro{position:sticky;top:150px;align-self:start}
-.sv-num{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--tone);color:#fff;font-weight:800;font-size:15px}
-.sv-intro h3{font-size:clamp(32px,3vw,58px);margin:18px 0 14px;color:var(--ink)}
-.sv-intro p{font-size:clamp(16px,1.15vw,19px);margin-bottom:24px}
-.sv-visual{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:color-mix(in srgb,var(--tone) 15%,#fff);box-shadow:0 24px 50px #06284722;outline:3px solid color-mix(in srgb,var(--tone) 55%,#fff);outline-offset:-3px}
-.sv-visual img,.sv-visual svg{display:block;width:100%;height:100%;object-fit:cover}
-.sv-list{list-style:none;margin:0;padding:0;display:grid;gap:16px;align-content:start}
-.sv-card{position:relative;padding:clamp(22px,2vw,34px) clamp(22px,2vw,34px) clamp(22px,2vw,34px) clamp(28px,2.4vw,40px);border-radius:20px;background:#fff;box-shadow:0 1px 0 #06284712,0 14px 34px #0628470f;overflow:hidden;scroll-margin-top:160px;transition:box-shadow .3s,translate .3s}
-.sv-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tone)}
-.sv-card:hover{translate:0 -3px;box-shadow:0 1px 0 #06284712,0 22px 44px #06284719}
-.sv-card[data-active]{box-shadow:0 0 0 3px var(--tone),0 22px 44px #06284722}
-.sv-card h4{margin:0 0 10px;font-size:clamp(21px,1.6vw,28px);letter-spacing:-.03em;color:var(--ink)}
-.sv-card p{font-size:16px;margin:0 0 18px;max-width:58ch}
-.sv-ask{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--tone);filter:brightness(.82)}
-.sv-ask:hover{text-decoration:underline}
 
 /* ── En consulta ────────────────────────────────────────────────────────── */
 .cs{background:#fff;padding-block:clamp(70px,8vw,140px)}
@@ -150,11 +130,6 @@ footer{background:#062847;color:#cfe2ee}
  .el-label:before{display:none}
  .el-label span{font-size:11px;white-space:nowrap}.el-label a{font-size:7.5px;letter-spacing:1px;white-space:nowrap}.el-label b{font-size:8px;letter-spacing:1px}
 
- .sv-index{top:58px;margin:26px 0 8px;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
- .sv-index a{flex:none;font-size:13px;padding:9px 13px}
- .sv-group{grid-template-columns:1fr;scroll-margin-top:120px}
- .sv-intro{position:static}
- .sv-visual{aspect-ratio:16/9}
  .cs-steps{grid-template-columns:1fr}.cs-photo{aspect-ratio:1.35}
  .tl-glasses{top:30%}
  .tl{--u:1.95vw}
@@ -177,7 +152,7 @@ footer{background:#062847;color:#cfe2ee}
 }
 
 /* ── Fondo galaxia (todo lo que sigue al ojo) ──
-   Galaxy de React Bits sobre un azul noche; queda fijo a la pantalla mientras se baja. */
+   Threads de React Bits sobre un azul noche; queda fijo a la pantalla mientras se baja. */
 .aurora{position:relative;background:#02070f;color:#e8f2fa;isolation:isolate}
 .aurora-bg{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;pointer-events:none;z-index:-1}
 .aurora-bg{background:radial-gradient(ellipse 120% 80% at 70% 20%,#06204f 0,#031233 40%,#01060f 85%)}
@@ -192,27 +167,12 @@ footer{background:#062847;color:#cfe2ee}
 .aurora h2{background:linear-gradient(100deg,#fff 0,#fff 35%,#cfeaff 50%,#fff 65%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}
 .aurora h2 em{background:linear-gradient(100deg,#7ff0e2,#5cc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-.aurora .sv-intro h3,.aurora .sv-card h4,.aurora .cs h3{color:#fff}
-.aurora .sv-index{background:none}
-.aurora .sv-index a{background:#071d3ae6;color:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tone) 60%,#071d3a)}
-.aurora .sv-index a b{color:color-mix(in srgb,var(--tone) 70%,#fff)}
-.aurora .sv-group{border-top-color:#ffffff14}
-.aurora .sv-num{box-shadow:0 0 24px color-mix(in srgb,var(--tone) 60%,transparent)}
-.aurora .sv-card{background:linear-gradient(160deg,#0d2b52e6,#071a35e6);box-shadow:inset 0 0 0 1px #ffffff14,0 18px 40px #0006}
-.aurora .sv-card:hover{box-shadow:inset 0 0 0 1px #ffffff26,0 26px 50px #0008}
-.aurora .sv-card[data-active]{box-shadow:0 0 0 2px var(--tone),0 26px 50px #0008}
-.aurora .sv-ask{color:#25d366;filter:none}
-.aurora .sv-visual{box-shadow:0 30px 60px #0008;outline-color:color-mix(in srgb,var(--tone) 55%,#071d3a)}
 .aurora .cs-photo{box-shadow:0 30px 60px #0007}
 @media(prefers-reduced-motion:reduce){.aurora h2{animation:none}}
-.aurora .sv-num{text-shadow:0 1px 3px #000a}
 
 /* WhatsApp: siempre verde y con su ícono. */
 .btn.wa,.em-copy .btn.wa,.tl-cta .btn.wa,header .btn.top.wa,header[data-tone=dark] .btn.top.wa{background:#25d366;color:#04230f;box-shadow:0 10px 26px #25d36640;gap:9px}
 .btn.wa:hover,.em-copy .btn.wa:hover,.tl-cta .btn.wa:hover,header .btn.top.wa:hover{background:#1fbd5b;color:#04230f}
-.sv-ask{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:40px;color:#25d366;background:#25d3661a;box-shadow:inset 0 0 0 1px #25d36659;filter:none;transition:background .2s,color .2s}
-.sv-ask:hover{background:#25d366;color:#04230f;text-decoration:none}
-.aurora .sv-ask:hover{color:#04230f}
 
 /* Botones: una sola línea, ícono y texto centrados entre sí. */
 .btn{white-space:nowrap;line-height:1;align-items:center}
@@ -258,3 +218,42 @@ h2 em:after{content:'';position:absolute;left:.04em;bottom:-.06em;width:min(60%,
 .aurora .tl h2{-webkit-text-fill-color:currentColor;background:none;animation:none;color:#fff}
 .aurora .tl h2 em{color:#7ff0e2;-webkit-text-fill-color:#7ff0e2}
 .aurora footer{position:relative;background:#010816cc;border-top:1px solid #ffffff12}
+
+/* ── Servicios: tarjetas minimal ─────────────────────────────────────────── */
+.sv-index{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 10px;padding:10px 0}
+.sv-index a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:40px;font-weight:700;font-size:14px;background:#06142ccc;color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+.sv-index a b{color:var(--tone);font-size:12px}
+.sv-index a:hover{background:color-mix(in srgb,var(--tone) 30%,#06142c)}
+.sv-group{padding:clamp(44px,5vw,84px) 0 0;scroll-margin-top:140px}
+.sv-gh{display:flex;align-items:center;gap:clamp(16px,2vw,28px);margin-bottom:clamp(20px,2.2vw,32px)}
+.sv-thumb{flex:none;width:clamp(72px,7vw,112px);aspect-ratio:1;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f,0 0 0 5px color-mix(in srgb,var(--tone) 22%,transparent),0 18px 40px #0008}
+.sv-thumb img,.sv-thumb svg{display:block;width:100%;height:100%;object-fit:cover}
+.sv-gtext{min-width:0}
+.sv-num{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--tone)}
+.sv-gh h3{margin:4px 0 6px;font-size:clamp(26px,2.6vw,44px);color:#fff}
+.sv-gh p{margin:0;max-width:62ch;font-size:clamp(14px,1vw,16px);color:#a9c0d4}
+.sv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(12px,1.2vw,18px)}
+.sv-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;background:linear-gradient(170deg,#0c2348cc,#050f24d9);box-shadow:inset 0 0 0 1px #ffffff14,0 16px 36px #0007;transition:translate .25s,box-shadow .25s;overflow:hidden}
+.sv-card:before{content:'';position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--tone),transparent);opacity:.9}
+.sv-card:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 50%,transparent),0 24px 48px #0009}
+.sv-card[data-active]{box-shadow:0 0 0 2px var(--tone),0 24px 48px #0009}
+.sv-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:color-mix(in srgb,var(--tone) 75%,#fff);background:color-mix(in srgb,var(--tone) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 35%,transparent)}
+.sv-card h4{margin:6px 0 0;font-size:clamp(18px,1.3vw,21px);letter-spacing:-.02em;line-height:1.2;color:#fff}
+.sv-card p{margin:0;font-size:14px;line-height:1.55;color:#a9c0d4}
+.sv-ask{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:40px;font-weight:700;font-size:13px;color:#25d366;background:#25d3661a;box-shadow:inset 0 0 0 1px #25d36659;transition:background .2s,color .2s}
+.sv-ask:hover{background:#25d366;color:#04230f}
+@media(max-width:800px){
+ .sv-index{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0 0}
+ .sv-index a{justify-content:flex-start;font-size:12.5px;padding:11px 12px;line-height:1.15;white-space:normal}
+ .sv-group{padding-top:44px;scroll-margin-top:80px}
+ .sv-gh{align-items:flex-start}
+ .sv-thumb{width:64px;border-radius:18px}
+ .sv-gh h3{font-size:25px}
+ .sv-list{grid-template-columns:1fr;gap:12px}
+ .sv-card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:6px;padding:18px}
+ .sv-card:before{left:18px;right:18px}
+ .sv-ico{grid-row:span 3;align-self:start}
+ .sv-card h4{margin:0;font-size:17px;align-self:center}
+ .sv-card p{font-size:13.5px}
+ .sv-ask{margin-top:6px;justify-self:start}
+}

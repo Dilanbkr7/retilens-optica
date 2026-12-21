@@ -9,7 +9,7 @@ import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
 import Guide from './Guide'
 import WaIcon from './WaIcon'
-import Galaxy from './Galaxy'
+import Threads from './Threads'
 import './immersive.css'
 
 function Arrow({angle=0}){
@@ -39,6 +39,8 @@ export default function Home(){
   media.add('(prefers-reduced-motion: no-preference)',()=>{
    const scrub=(el:Element,from:gsap.TweenVars,to:gsap.TweenVars,start='top 96%',end='top 68%')=>gsap.fromTo(el,from,{...to,ease:'none',scrollTrigger:{trigger:el,start,end,scrub:.6}})
    document.querySelectorAll('[data-reveal]').forEach(el=>scrub(el,{autoAlpha:0,y:110,scale:.94,rotationX:-12,transformPerspective:900},{autoAlpha:1,y:0,scale:1,rotationX:0}))
+   // Tarjetas de servicio: suben suave y quedan visibles pronto.
+   document.querySelectorAll('[data-rise]').forEach(el=>scrub(el,{autoAlpha:0,y:50},{autoAlpha:1,y:0},'top 100%','top 86%'))
    document.querySelectorAll('[data-wipe]').forEach(el=>{
     scrub(el,{clipPath:'inset(18% 22% 18% 22% round 40px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)'},'top 95%','top 55%')
     const img=el.querySelector('img,svg');if(img)scrub(img,{scale:1.35},{scale:1},'top 95%','top 45%')
@@ -55,12 +57,12 @@ export default function Home(){
  <button className="menu" aria-expanded={menu} aria-label="Menú" onClick={()=>toggle(!menu)}>{menu?'×':'☰'}</button></header>
  <main>
   <Hero chat={chat}/>
-  {/* Todo lo que sigue al ojo va sobre una galaxia oscura que viaja despacio. */}
+  {/* Todo lo que sigue al ojo va sobre hilos de luz que ondulan despacio. */}
   <div className="aurora" data-dark>
    <div className="aurora-bg" aria-hidden>
-    <Galaxy density={0.6} glowIntensity={0.4} flareIntensity={1.2} starSpeed={3} mouseRepulsion={false} clickWarp
-     hueShift={88} starSize={0.95} speed={0.5} layers={6} dpr={1.25}
-     starColors={['#ffffff','#cdeeff','#5cc8ff','#7ff0e2']}/>
+    <Threads color="#1f4fd8" accentColor="#00c8ff" lineCount={90} thickness={0.6} softness={1.3} amplitude={1.7}
+     distance={0.4} waves={1.05} speed={0.6} split={0.04} fray={0.5} angle={25} taper={0.85} brightness={1.4}
+     parting={0} enableMouseInteraction fade={0} opacity={0.9}/>
    </div>
    <Services refCode={ref} active={topic}/>
    <Consulta/>
