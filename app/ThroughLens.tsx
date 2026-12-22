@@ -99,7 +99,6 @@ export default function ThroughLens({chat}:{chat:string}){
   <div className="tl-blur" aria-hidden><Chart/></div>
   <p className="tl-hint" data-blur-hint aria-hidden>Sin graduación</p>
   <div className="tl-floats" aria-hidden>
-   <div className="tl-float tl-contact" data-float/>
    <div className="tl-float tl-photo" data-float><img src="/mesa.webp" alt="" loading="lazy" decoding="async"/></div>
    <div className="tl-float tl-case" data-float><i/><i/></div>
    <div className="tl-float tl-photo tl-photo-2" data-float><img src="/hero/examen-960.webp" alt="" loading="lazy" decoding="async"/></div>
