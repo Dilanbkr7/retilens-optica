@@ -17,7 +17,8 @@ function Chart(){
 }
 
 // Lunas de las gafas, en el sistema de coordenadas del SVG (1000 x 360).
-const LENSES=[{x:70,y:70,w:370,h:240,r:70},{x:560,y:70,w:370,h:240,r:70}]
+// Lentes de medida: lunas transparentes, ovaladas, con aro metálico fino.
+const LENSES=[{x:90,y:66,w:350,h:236,r:112},{x:560,y:66,w:350,h:236,r:112}]
 
 export default function ThroughLens({chat}:{chat:string}){
  const root=useRef<HTMLElement>(null)
@@ -42,9 +43,12 @@ export default function ThroughLens({chat}:{chat:string}){
    gsap.registerPlugin(ScrollTrigger)
    const mobile=()=>innerWidth<800
    // Las gafas llegan a su sitio cuando la sección queda centrada: sobre la cartilla.
-   const shiftX=()=>mobile()?0:-(innerWidth*.22)/glasses.offsetWidth*100
+   // Centro de la zona libre: a la izquierda de la tarjeta (desktop) o sobre ella (celular).
+   const ctaBox=$('[data-cta]')
+   const homeX=()=>mobile()?0:ctaBox.offsetLeft/2-stage.clientWidth/2
+   const homeY=()=>mobile()?(72+ctaBox.offsetTop)/2-(glasses.offsetTop+glasses.offsetHeight/2):0
    const tl=gsap.timeline({scrollTrigger:{trigger:stage,start:'top bottom',end:'center center',scrub:.8,invalidateOnRefresh:true}})
-   tl.fromTo(glasses,{yPercent:150,xPercent:0,scale:.8,rotation:-6},{yPercent:0,xPercent:shiftX,scale:()=>mobile()?.86:.62,rotation:0,ease:'power2.out'})
+   tl.fromTo(glasses,{yPercent:150,x:0,y:0,scale:.8,rotation:-6},{yPercent:0,x:homeX,y:homeY,scale:()=>mobile()?.86:.6,rotation:0,ease:'power2.out'})
     .to($('[data-blur-hint]'),{autoAlpha:0,duration:.2},.75)
    // Ya en su sitio, las gafas recorren solas la cartilla: fila por fila, lo
    // que queda dentro de las lunas se ve nítido.
@@ -53,24 +57,25 @@ export default function ThroughLens({chat}:{chat:string}){
    let step=0,live=false,next:gsap.core.Tween|gsap.core.Tween[]|null=null
    function go(){
     if(!live)return
-    // En celular solo las filas que no tapa la tarjeta de la cita.
-    const limit=mobile()?cta.getBoundingClientRect().top-20:innerHeight
-    const usable=rows.filter(r=>r.getBoundingClientRect().bottom<limit)
+    const ctaR=cta.getBoundingClientRect(),g=frame.getBoundingClientRect()
+    // Zona libre: toda la cartilla menos la tarjeta de la cita (y su margen).
+    const left=8,top=72
+    const right=mobile()?innerWidth-8:ctaR.left-28
+    const bottom=mobile()?ctaR.top-18:innerHeight-12
+    const usable=rows.filter(r=>{const b=r.getBoundingClientRect();return b.bottom<bottom&&b.top>top})
     if(!usable.length)return
-    const row=usable[step%usable.length],side=step%2?1:-1
+    const row=usable[Math.floor(Math.random()*usable.length)],side=step%2?1:-1
     step++
-    const rr=row.getBoundingClientRect(),g=frame.getBoundingClientRect()
-    // La fila cae dentro de una luna (izquierda o derecha, alternando), con un
-    // pequeño desplazamiento para que la lectura se sienta viva.
-    const jitter=(Math.random()-.5)*Math.min(rr.width*.3,g.width*.12)
-    let tx=rr.left+rr.width/2+jitter-(g.left+g.width/2)-side*g.width*.245
-    // Las gafas nunca salen de la pantalla ni se meten bajo la tarjeta de la cita.
-    const right=mobile()?innerWidth-6:cta.getBoundingClientRect().left-16
-    tx=Math.min(Math.max(tx,6-g.left),right-g.right)
-    const ty=rr.top+rr.height/2-(g.top+g.height*.53)
-    next=gsap.to(wander,{x:`+=${tx}`,y:`+=${ty}`,rotation:side*1.5,duration:1.25,ease:'sine.inOut',onComplete:()=>{next=gsap.delayedCall(.6,go) as unknown as gsap.core.Tween}})
+    const rr=row.getBoundingClientRect()
+    // Una fila al azar cae en una luna; además se mueve a lo ancho de la cartilla.
+    const spread=(Math.random()-.5)*Math.min(rr.width*.8,(right-left)*.35)
+    let tx=rr.left+rr.width/2+spread-(g.left+g.width/2)-side*g.width*.25
+    let ty=rr.top+rr.height/2-(g.top+g.height*.52)
+    tx=Math.min(Math.max(tx,left-g.left),right-g.right)
+    ty=Math.min(Math.max(ty,top-g.top),bottom-g.bottom)
+    next=gsap.to(wander,{x:`+=${tx}`,y:`+=${ty}`,rotation:side*(2+Math.random()*2.5),scale:.96+Math.random()*.08,duration:1.05,ease:'power2.inOut',onComplete:()=>{next=gsap.delayedCall(.35,go) as unknown as gsap.core.Tween}})
    }
-   const stop=()=>{live=false;if(next&&!Array.isArray(next))next.kill();next=null;gsap.to(wander,{x:0,y:0,rotation:0,duration:.6,ease:'power2.out'})}
+   const stop=()=>{live=false;if(next&&!Array.isArray(next))next.kill();next=null;gsap.to(wander,{x:0,y:0,rotation:0,scale:1,duration:.6,ease:'power2.out'})}
    const auto=ScrollTrigger.create({trigger:stage,start:'center 62%',end:'bottom 30%',
     onToggle:self=>{if(self.isActive){if(!live){live=true;go()}}else stop()}})
    // Los objetos flotan a distinta velocidad mientras la sección pasa (parallax).
@@ -100,13 +105,25 @@ export default function ThroughLens({chat}:{chat:string}){
    <div className="tl-float tl-photo tl-photo-2" data-float><img src="/hero/examen-960.webp" alt="" loading="lazy" decoding="async"/></div>
   </div>
   <div className="tl-glasses" data-glasses aria-hidden><div className="tl-wander" data-wander><div className="tl-tilt" data-tilt>
-   {LENSES.map((l,i)=><div key={i} className="tl-window" data-window style={{left:l.x/10+'%',top:l.y/3.6+'%',width:l.w/10+'%',height:l.h/3.6+'%',borderRadius:`${l.r/l.w*100}% / ${l.r/l.h*100}%`}}><div className="tl-sharp"><Chart/></div></div>)}
+   {LENSES.map((l,i)=><div key={i} className="tl-window" data-window style={{left:l.x/10+'%',top:l.y/3.6+'%',width:l.w/10+'%',height:l.h/3.6+'%',borderRadius:`${l.r/l.w*100}% / ${l.r/l.h*100}%`}}><div className="tl-sharp"><Chart/></div><i className="tl-glare"/></div>)}
    <svg className="tl-frame" viewBox="0 0 1000 360">
-    <defs><linearGradient id="fr-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3a3f47"/><stop offset=".18" stopColor="#0b0d10"/><stop offset="1" stopColor="#000"/></linearGradient></defs>
-    {LENSES.map((l,i)=><rect key={i} x={l.x} y={l.y} width={l.w} height={l.h} rx={l.r} fill="none" stroke="url(#fr-g)" strokeWidth="34"/>)}
-    {LENSES.map((l,i)=><rect key={'h'+i} x={l.x+8} y={l.y-10} width={l.w-16} height={l.h} rx={l.r} fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="3" strokeDasharray={`${l.w*.6} ${l.w*4}`}/>)}
-    <path d="M440 150 Q500 112 560 150" fill="none" stroke="url(#fr-g)" strokeWidth="30" strokeLinecap="round"/>
-    <path d="M52 110 L0 96 M948 110 L1000 96" stroke="#0b0d10" strokeWidth="26" strokeLinecap="round"/>
+    <defs>
+     <linearGradient id="fr-m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f4f8fc"/><stop offset=".35" stopColor="#9aa7b8"/><stop offset=".6" stopColor="#e3e9f0"/><stop offset="1" stopColor="#6c7888"/></linearGradient>
+     <radialGradient id="fr-pad" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#fff" stopOpacity=".8"/><stop offset="1" stopColor="#cfe6ff" stopOpacity=".25"/></radialGradient>
+    </defs>
+    {/* Aros metálicos finos */}
+    {LENSES.map((l,i)=><rect key={i} x={l.x} y={l.y} width={l.w} height={l.h} rx={l.r} fill="none" stroke="url(#fr-m)" strokeWidth="9"/>)}
+    {/* Brillo del metal arriba de cada aro */}
+    {LENSES.map((l,i)=><path key={'h'+i} d={`M${l.x+l.r*.55} ${l.y+3} H${l.x+l.w-l.r*.55}`} stroke="#fff" strokeOpacity=".7" strokeWidth="2.5" strokeLinecap="round"/>)}
+    {/* Puente doble y bisagras */}
+    <path d="M440 132 Q500 98 560 132" fill="none" stroke="url(#fr-m)" strokeWidth="8" strokeLinecap="round"/>
+    <path d="M446 104 Q500 84 554 104" fill="none" stroke="url(#fr-m)" strokeWidth="5" strokeLinecap="round" opacity=".85"/>
+    <path d="M90 118 L52 108 L8 100 M910 118 L948 108 L992 100" fill="none" stroke="url(#fr-m)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
+    <rect x="80" y="106" width="18" height="22" rx="5" fill="url(#fr-m)"/><rect x="902" y="106" width="18" height="22" rx="5" fill="url(#fr-m)"/>
+    {/* Plaquetas nasales transparentes */}
+    <path d="M452 150 Q446 196 466 226" fill="none" stroke="url(#fr-m)" strokeWidth="4"/><path d="M548 150 Q554 196 534 226" fill="none" stroke="url(#fr-m)" strokeWidth="4"/>
+    <ellipse cx="468" cy="232" rx="13" ry="20" fill="url(#fr-pad)" stroke="#fff" strokeOpacity=".5" strokeWidth="1.5"/>
+    <ellipse cx="532" cy="232" rx="13" ry="20" fill="url(#fr-pad)" stroke="#fff" strokeOpacity=".5" strokeWidth="1.5"/>
    </svg>
   </div></div></div>
   <div className="tl-cta" data-cta>
