@@ -39,8 +39,8 @@ export default function Home(){
   media.add('(prefers-reduced-motion: no-preference)',()=>{
    const scrub=(el:Element,from:gsap.TweenVars,to:gsap.TweenVars,start='top 96%',end='top 68%')=>gsap.fromTo(el,from,{...to,ease:'none',scrollTrigger:{trigger:el,start,end,scrub:.6}})
    document.querySelectorAll('[data-reveal]').forEach(el=>scrub(el,{autoAlpha:0,y:110,scale:.94,rotationX:-12,transformPerspective:900},{autoAlpha:1,y:0,scale:1,rotationX:0}))
-   // La línea del borde de cada tarjeta de servicio la recorre mientras bajas.
-   document.querySelectorAll('.sv-item').forEach(el=>gsap.fromTo(el,{'--t':0},{'--t':1,ease:'none',scrollTrigger:{trigger:el,start:'top 92%',end:'bottom 38%',scrub:.4}}))
+   // El destello del borde de cada servicio se adelanta mientras bajas.
+   document.querySelectorAll('.sv-card').forEach(el=>gsap.fromTo(el,{'--t':0},{'--t':1,ease:'none',scrollTrigger:{trigger:el,start:'top 100%',end:'bottom 0%',scrub:.6}}))
    // Tarjetas de servicio: suben suave y quedan visibles pronto.
    document.querySelectorAll('[data-rise]').forEach(el=>scrub(el,{autoAlpha:0,y:50},{autoAlpha:1,y:0},'top 100%','top 86%'))
    document.querySelectorAll('[data-wipe]').forEach(el=>{
