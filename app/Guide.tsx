@@ -12,7 +12,12 @@ export default function Guide(){
   let last=-1,flight:gsap.core.Timeline|null=null
   gsap.set(bird,{scale:0})
   const compact=()=>innerWidth<800
+  // El búho solo vive en el hero: si la portada ya quedó arriba, se esconde.
+  const stage=document.querySelector<HTMLElement>('.hero-stage')
+  const pastHero=()=>!!stage&&stage.getBoundingClientRect().bottom<innerHeight*.5
   function go(n:number){
+   if(n>=0&&pastHero())n=-1
+   if(n<0&&last<0)return
    if(n<0){
     // Fuera del hero el búho se despide.
     flight?.kill();last=-1
@@ -40,7 +45,10 @@ export default function Guide(){
   const off=guide.listen(go)
   const resize=()=>{if(last>=0){const b=BEATS[last];gsap.set(el,{x:innerWidth*(compact()?b.mx:b.x)/100,y:innerHeight*(compact()?b.my:b.y)/100})}}
   addEventListener('resize',resize)
-  return ()=>{off();flight?.kill();removeEventListener('resize',resize)}
+  let queued=0
+  const onScroll=()=>{if(!queued)queued=requestAnimationFrame(()=>{queued=0;if(last>=0&&pastHero())go(-1)})}
+  addEventListener('scroll',onScroll,{passive:true})
+  return ()=>{off();flight?.kill();removeEventListener('resize',resize);removeEventListener('scroll',onScroll);cancelAnimationFrame(queued)}
  },[])
  return <div ref={root} className="guide" data-side="left" aria-live="polite">
   <div className="guide-bird" data-bird><img src="/hero/buho-192.webp" alt="Búho de Retilens" width="96" height="96"/></div>

@@ -257,3 +257,15 @@ h2 em:after{content:'';position:absolute;left:.04em;bottom:-.06em;width:min(60%,
  .sv-card p{font-size:13.5px}
  .sv-ask{margin-top:6px;justify-self:start}
 }
+
+/* Secciones más juntas: servicios → consulta → cita sin huecos grandes. */
+.aurora .sv{padding-bottom:clamp(40px,4.5vw,80px)}
+.aurora .cs{padding-block:clamp(36px,4vw,70px) clamp(10px,2vw,30px)}
+.aurora .cs h2{margin-bottom:clamp(24px,2.6vw,40px)}
+.aurora .tl-hint{top:9svh}
+@media(max-width:800px){
+ .aurora .sv{padding-bottom:36px}
+ .aurora .cs{padding-block:30px 0}
+ .aurora .tl-hint{top:3svh}
+ .aurora .tl .tl-chart{padding-top:7svh}
+}

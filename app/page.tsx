@@ -42,8 +42,8 @@ export default function Home(){
    // Tarjetas de servicio: suben suave y quedan visibles pronto.
    document.querySelectorAll('[data-rise]').forEach(el=>scrub(el,{autoAlpha:0,y:50},{autoAlpha:1,y:0},'top 100%','top 86%'))
    document.querySelectorAll('[data-wipe]').forEach(el=>{
-    scrub(el,{clipPath:'inset(18% 22% 18% 22% round 40px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)'},'top 95%','top 55%')
-    const img=el.querySelector('img,svg');if(img)scrub(img,{scale:1.35},{scale:1},'top 95%','top 45%')
+    scrub(el,{clipPath:'inset(18% 22% 18% 22% round 40px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)'},'top 98%','top 72%')
+    const img=el.querySelector('img,svg');if(img)scrub(img,{scale:1.35},{scale:1},'top 98%','top 65%')
    })
    document.querySelectorAll('[data-num]').forEach(el=>scrub(el,{scale:0,rotation:-90},{scale:1,rotation:0},'top 92%','top 75%'))
   })
