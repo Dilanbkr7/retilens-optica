@@ -1,6 +1,7 @@
 import type {ReactNode,CSSProperties} from 'react'
 import {services,whatsapp} from './catalog'
 import WaIcon from './WaIcon'
+import ReflectiveCard from './ReflectiveCard'
 
 /*
  Servicios, sin pantallas fijas: cuatro grupos, cada uno con su color, su
@@ -80,11 +81,18 @@ export default function Services({refCode,active}:{refCode:string,active:string}
     </div>
    </div>
    <ul className="sv-list">
-    {g.ids.map(id=>{const [,name,desc]=find(id);return <li key={id} id={'s-'+id} className="sv-card" data-rise data-active={active===name?'':undefined}>
-     <span className="sv-ico">{ICONS[id]}</span>
-     <h4>{name}</h4>
-     <p>{desc}</p>
-     <a className="sv-ask" href={whatsapp(refCode,name)}><WaIcon size={16}/>Consultar</a>
+    {g.ids.map(id=>{const [,name,desc]=find(id);return <li key={id} id={'s-'+id} className="sv-item" data-rise data-active={active===name?'':undefined}>
+     {/* Tarjeta de metal reflectivo (React Bits); la línea del borde avanza con el scroll. */}
+     <ReflectiveCard width="100%" height="100%" radius={20} tint="#5a9bff" metalness={1} roughness={0.45}
+      blurStrength={7} shine={1} glare={0.5} warp={0.65} warpScale={1.05} tiltStrength={8}>
+      <span className="sv-trace" aria-hidden/>
+      <div className="sv-card">
+       <span className="sv-ico">{ICONS[id]}</span>
+       <h4>{name}</h4>
+       <p>{desc}</p>
+       <a className="sv-ask" href={whatsapp(refCode,name)}><WaIcon size={16}/>Consultar</a>
+      </div>
+     </ReflectiveCard>
     </li>})}
    </ul>
   </div>)}
