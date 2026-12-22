@@ -286,6 +286,12 @@ h2 em:after{content:'';position:absolute;left:.04em;bottom:-.06em;width:min(60%,
 .sv-list .sv-card:hover{translate:none;box-shadow:none}
 /* Línea que recorre el borde: crece de 0 a 360° con el scroll, con cabeza brillante. */
 .sv-trace{position:absolute;inset:0;z-index:3;border-radius:20px;padding:1.5px;pointer-events:none;
- background:conic-gradient(from -40deg,color-mix(in srgb,var(--tone) 40%,transparent) 0turn,var(--tone) calc(var(--t)*1turn - .06turn),#e9fbff calc(var(--t)*1turn),#0000 calc(var(--t)*1turn + .001turn));
+ background:conic-gradient(from calc(-40deg + var(--spin)),color-mix(in srgb,var(--tone) 40%,transparent) 0turn,var(--tone) calc(var(--t)*1turn - .06turn),#e9fbff calc(var(--t)*1turn),#0000 calc(var(--t)*1turn + .001turn));
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @media(max-width:800px){.sv-list .sv-card{padding:2px 0}}
+
+/* Aunque te detengas, la línea sigue girando suave alrededor de la tarjeta. */
+@property --spin{syntax:'<angle>';inherits:true;initial-value:0deg}
+.sv-trace{animation:sv-spin 7s linear infinite}
+@keyframes sv-spin{to{--spin:360deg}}
+@media(prefers-reduced-motion:reduce){.sv-trace{animation:none}}
