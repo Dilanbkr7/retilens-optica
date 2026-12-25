@@ -47,3 +47,10 @@ El búho del logo (`app/Guide.tsx`) explica solo en el hero, con dos frases cort
   - El ojo se genera con `node scripts/render-hero.cjs` a partir de los pintores en canvas de `scripts/hero-paint/`. Si cambias un pintor, vuelve a correrlo.
   - Las capas se recortan de la imagen de referencia (fondo azul oscuro) con `python3 scripts/cut-layers.py <referencia.png>` (OpenCV + NumPy). Si cambian sus tamaños, actualiza `w` y `h` en `LAYERS` de `app/EyeLayers.tsx`.
 - La foto del examen con luz azul muestra a una persona identificable: confirma su autorización antes de publicar.
+
+## Chat de ayuda
+
+- `app/bot.ts` decide las respuestas y `app/Chatbot.tsx` dibuja la ventana. Funciona en el navegador: sin IA externa, sin claves y sin costo por mensaje.
+- Los datos salen de `app/catalog.ts` (`services` y `business`). Si cambias un texto ahí, el chat cambia también. Las palabras que llevan a cada servicio están en `HINTS`.
+- No inventa precios, horarios, seguros ni promociones: lo dice, da el número y abre WhatsApp con un mensaje detallado según lo que preguntó (`waMessage` en `app/bot.ts`). No diagnostica ni guarda la conversación.
+- Pruebas: `npm run test:bot` (Node 24).

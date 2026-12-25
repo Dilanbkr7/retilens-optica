@@ -29,5 +29,13 @@ export function origin(search:string){
 }
 export function whatsapp(ref:string,topic=''){
  const msg='Hola, Retilens. Quisiera consultar horarios para una cita'+(topic?' ('+topic+')':'')+'.'+(ref?' Ref. '+ref:'')
- return 'https://wa.me/593997053656?text='+encodeURIComponent(msg)
+ return waLink(msg)
+}
+export const waLink=(msg:string)=>'https://wa.me/593997053656?text='+encodeURIComponent(msg)
+// Datos del local que usa el chat. Son los mismos que muestra la sección Cita (app/ThroughLens.tsx).
+export const business={
+ address:'Av. del Maestro y Río Putumayo, esquina, en Quito. Frente a Teventas.',
+ phone:'099 705 3656',tel:'tel:+593997053656',
+ maps:'https://www.google.com/maps/search/?api=1&query=Av.+del+Maestro+y+R%C3%ADo+Putumayo+Quito+Ecuador',
+ payment:'Aceptamos tarjetas de crédito y débito.'
 }

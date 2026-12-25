@@ -8,6 +8,7 @@ import Services from './Services'
 import Consulta from './Consulta'
 import ThroughLens from './ThroughLens'
 import Guide from './Guide'
+import Chatbot from './Chatbot'
 import WaIcon from './WaIcon'
 import Threads from './Threads'
 import './immersive.css'
@@ -72,5 +73,6 @@ export default function Home(){
    <footer>Retilens Óptica · Quito <a href="#inicio">Volver arriba <Arrow angle={-90}/></a></footer>
   </div>
  </main>
- <Guide/></>
+ <Guide/>
+ <Chatbot refCode={ref}/></>
 }
